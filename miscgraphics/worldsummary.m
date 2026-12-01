@@ -54,7 +54,7 @@ switch(InputFlag)
             LongVal=xx(RowIndex,ColumnIndex);
             LatVal=yy(RowIndex,ColumnIndex);
         end
-        [CountryNumber,CountryName]=GetCountry5min(LongVal,LatVal);
+        [CountryNumber,CountryName]=getcountry5min(LongVal,LatVal);
         
         figure
         h1=subplot(321);

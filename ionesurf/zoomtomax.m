@@ -119,8 +119,8 @@ switch(InputFlag)
       axis(UDS.DataAxisHandle,[LongVal*adhocfactor-DeltaLong LongVal*adhocfactor+DeltaLong LatVal-DeltaLat LatVal+DeltaLat]./UDS.ScaleToDegrees);
   
         
-        %        [CountryNumber,CountryName]=GetCountry5min(LongVal*UDS.ScaleToDegrees,LatVal*UDS.ScaleToDegrees);
-        [CountryNumber,CountryName]=GetCountry5min(LongVal,LatVal);
+        %        [CountryNumber,CountryName]=getcountry5min(LongVal*UDS.ScaleToDegrees,LatVal*UDS.ScaleToDegrees);
+        [CountryNumber,CountryName]=getcountry5min(LongVal,LatVal);
  
         disp(CountryName)
  

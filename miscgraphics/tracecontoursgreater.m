@@ -34,13 +34,13 @@ end
 if nargin<6
     sec=.5;
 end
-bg=EasyInterp2(flipud(bg'),540,1080,'linear');
+bg=easyinterp2(flipud(bg'),540,1080,'linear');
 for i=1:size(data,3)
-    bdata(:,:,i)=EasyInterp2(flipud(data(:,:,i)'),540,1080,'linear');
+    bdata(:,:,i)=easyinterp2(flipud(data(:,:,i)'),540,1080,'linear');
 end
 colormap(cMap);
 size(data)
-contourColors=EasyInterp2(contourColors,size(data,3),3,'linear')
+contourColors=easyinterp2(contourColors,size(data,3),3,'linear')
 h=axes; contourf(h,bg,length(cMap)); shading flat; set(h,'Visible','off');
 hold on;
 %SystemGlobals;

@@ -6,7 +6,7 @@ function csv2tabdelimited(inputfilename,outputfilename,specialcaseflag)
 %           csv2tabdelimited(inputfilename,outputfilename)
 %           csv2tabdelimited(inputfilename)
 %
-%   if a .csv file has lines like this:  ReadGenericCSV gets confused.
+%   if a .csv file has lines like this:  readgenericcsv gets confused.
 %   0577400,"Almonds, Shelled Basis",AG,"Algeria",2001,2010,10,176,"Ending Stocks",21,"(MT)",0
 %
 %   this function turns those lines into something like this:

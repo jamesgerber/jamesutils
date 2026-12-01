@@ -17,13 +17,13 @@ end
 A=rand(5);
 A(6,:)=A(1,:);
 if ((nargin==3)&&(structflag==1))
-    Data=EasyInterp2(A,r+1,c,'linear');
+    Data=easyinterp2(A,r+1,c,'linear');
     [long,lat]=InferLongLat(Data);
     A.Data=Data;
     A.Long=long;
     A.Lat=lat;
     A.RandomVector=rand(1,10);
 else
-    A=EasyInterp2(A,r+1,c,'linear');
+    A=easyinterp2(A,r+1,c,'linear');
 end
 A=A(1:r,:);

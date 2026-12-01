@@ -3,6 +3,7 @@
 
 ## import packages
 import os
+print(os.getcwd())
 import sys
 import xarray as xr
 

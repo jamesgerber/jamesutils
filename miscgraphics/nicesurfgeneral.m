@@ -395,7 +395,7 @@ textcolor=[0 0 0];
 
 % jg commenting on July 2018
 %if strcmp(categorical,'on')
-%    cmap=EasyInterp2(cmap,3,length(categoryvalues));
+%    cmap=easyinterp2(cmap,3,length(categoryvalues));
 %end
 
 a=fieldnames(NSS);
@@ -742,7 +742,7 @@ switch lower(sink)
         mm=AgriMaskLogical;
         mm=~mm;
         if ~isoctave
-            ii=EasyInterp2(mm,size(Data,1),size(Data,2),'nearest');
+            ii=easyinterp2(mm,size(Data,1),size(Data,2),'nearest');
         else
             ii=mm;
         end
@@ -1003,8 +1003,8 @@ if ~isequal(longlatbox,[-180 180 -90 90]) & ~isempty(longlatbox)
         else
             %setm(fud.DataAxisHandle,'Origin',...
             %    [(t1+t2)/2 (g1+g2)/2 0])
-            ht= PropagateLimits('PlotAreaHack',gcf, [g1 g2], [t1 t2])
-            %           ht= PropagateLimits('Import',gcf, [g1 g2]*pi/180, [t1 t2]*pi/180)
+            ht= propagatelimits('PlotAreaHack',gcf, [g1 g2], [t1 t2])
+            %           ht= propagatelimits('Import',gcf, [g1 g2]*pi/180, [t1 t2]*pi/180)
             
             
         end

@@ -1,5 +1,5 @@
-function ShowUI;
-% ShowUI - show uicontrols in the current figure
+function showui;
+% showui - show uicontrols in the current figure
 %
 %  See Also hideui
 Hfig=gcf;

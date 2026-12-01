@@ -155,7 +155,7 @@ close
 % now the agri-mask colormap
 
 ii=AgriMaskLogical(ii); % passing in ii so we get the correct size.
-jj=LandMaskLogical(ii);
+jj=landmasklogical(ii);
 kk=(jj & ~ii);
 k=double(kk);
 k(k==1)=NaN;

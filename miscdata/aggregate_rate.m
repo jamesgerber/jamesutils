@@ -20,6 +20,9 @@ function [small,modecount]=aggregate_rate(big,N,nanflag,smallclass,percentile)
 %   aggregate_rate(bigmatrix,N,'NANFLAG',smallclass)
 %     where smallclass is the class of the resulting vector
 %
+%   NOTE: some of the 'NANFLAG' values lead to non-associative results (see
+%   below)
+%
 % EXAMPLE
 %   A=testdata;
 %   B=aggregate_rate(A,5);
@@ -49,6 +52,13 @@ function [small,modecount]=aggregate_rate(big,N,nanflag,smallclass,percentile)
 %    2 1 1]                          need to supply tau)
 %
 % See also:  aggregate_quantity
+%
+%
+% aggregate_rate(x,60,'hidden') is not the same as 
+% aggregate_rate(aggregate_rate(x,10,'hidden'),6,'hidden')
+%
+% because you get non-linear treatment of the finite values.  Same with
+% 'mode' and 'percentile'
 
 
 % special case ... if big is a row or column vector, want to expand with

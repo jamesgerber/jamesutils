@@ -7,7 +7,7 @@ function OS=CalculateTotalProduction(croplist)
 %    OS=CalculateTotalProduction(croplist) will calculate production only
 %    for crops in croplist.
 
-C=ReadGenericCSV([iddstring '/misc/cropdata.csv']);
+C=readgenericcsv([iddstring '/misc/cropdata.csv']);
 a=dir([iddstring '/misc/cropdata.csv']);
 cropnames=C.CROPNAME;
 

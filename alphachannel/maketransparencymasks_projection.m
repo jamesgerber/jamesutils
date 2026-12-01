@@ -159,7 +159,7 @@ close
 % now the agri-mask colormap
 
 ii=AgriMaskLogical;
-jj=LandMaskLogical;
+jj=landmasklogical;
 kk=(jj & ~ii);
 k=double(kk);
 k(k==1)=NaN;

@@ -1,11 +1,11 @@
 
-function [CountryNumbers,CountryNames,longlist,latlist]=GetCountry5min(longlist,latlist);
+function [CountryNumbers,CountryNames,longlist,latlist]=getcountry5min(longlist,latlist);
 % GETCOUNTRY - get country numbers and names from long/lat
 %
 % SYNTAX
-%   [CountryNumbers,CountryNames]=GetCountry5min(longlist,latlist);
+%   [CountryNumbers,CountryNames]=getcountry5min(longlist,latlist);
 %
-%   [CountryNumbers,CountryNames,LongList,LatList]=GetCountry5min(IndexList);  IndexList can
+%   [CountryNumbers,CountryNames,LongList,LatList]=getcountry5min(IndexList);  IndexList can
 %   be a list of indices into a 5minute grid of the world.
 %
 %  
@@ -23,7 +23,7 @@ function [CountryNumbers,CountryNames,longlist,latlist]=GetCountry5min(longlist,
 %  Example
 % longlist=[-100 -100  0 0 -30];
 % latlist=[40  60 51.5 10 40];
-%[CountryNumbers,CountryNames]=GetCountry5min(longlist,latlist)
+%[CountryNumbers,CountryNames]=getcountry5min(longlist,latlist)
 
 
 if nargin==0

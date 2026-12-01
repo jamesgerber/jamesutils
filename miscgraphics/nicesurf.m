@@ -116,12 +116,12 @@ OceanVal=coloraxis(1)-minstep;
 
 if numel(Data)==4320*2160
     % first, get any no-data points
-    land=LandMaskLogical;
+    land=landmasklogical;
     ii=(land==0);
     Data(ii)=OceanVal;
 else
    % problem ... this is not 5minute data
-   land=LandMaskLogical(Data);
+   land=landmasklogical(Data);
    ii=(land==0);
    Data(ii)=OceanVal;
 end

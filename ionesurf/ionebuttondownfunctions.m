@@ -1,4 +1,4 @@
-function IonEButtonDownFunctions(varargin);
+function ionebuttondownfunctions(varargin);
 
 if nargin==0
     help(mfilename);
@@ -14,7 +14,7 @@ switch(InputFlag)
         position=nextbuttoncoords;
         %%%[20 65 100 20]
         uicontrol('style','popupmenu','String',CallbackString,'Callback', ...
-            'IonEButtonDownFunctions(''ChangeButtonBehaviorCallback'')',...
+            'ionebuttondownfunctions(''ChangeButtonBehaviorCallback'')',...
             'position',position);
         return
     case 'ChangeButtonBehaviorCallback'
@@ -62,7 +62,7 @@ if strcmp(get(src,'SelectionType'),'normal')
         x=cp(1,1);
     end
     [CountryNumbers,CountryNames,longlist,latlist]=...
-        GetCountry5min(x,y);
+        getcountry5min(x,y);
     CountryName=CountryNames{1};
     ii=find(CountryName==',');
     if ~isempty(ii)

@@ -59,7 +59,7 @@ switch(InputFlag)
 % %         
 % %         varargout{1}=ht;
     otherwise
-        error('syntax error in PropagateLimits.m');
+        error('syntax error in propagatelimits.m');
         
 end
 

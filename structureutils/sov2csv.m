@@ -117,20 +117,7 @@ end
 
 fid=fopen(filename,'w');
 
-for m=1:(numel(listOfIdxInclude))
 
-    fprintf(fid,'%s',allfieldnames{listOfIdxInclude(m)});
-
-    tempfield=getfield(a,allfieldnames{listOfIdxInclude(m)});
-
-    isanumericalfield(m)= isnumeric(tempfield(1));
-
-    if m<numel(listOfIdxInclude)
-        fprintf(fid,D);
-    else
-        fprintf(fid,'\n');
-    end
-end
 
 if timestampflag>0
 
@@ -148,6 +135,21 @@ for j=1:numel(extralines)
     fprintf(fid,'%s\n',extralines{j});
 end
 
+
+for m=1:(numel(listOfIdxInclude))
+
+    fprintf(fid,'%s',allfieldnames{listOfIdxInclude(m)});
+
+    tempfield=getfield(a,allfieldnames{listOfIdxInclude(m)});
+
+    isanumericalfield(m)= isnumeric(tempfield(1));
+
+    if m<numel(listOfIdxInclude)
+        fprintf(fid,D);
+    else
+        fprintf(fid,'\n');
+    end
+end
 
 for j=1:numel(getfield(a,allfieldnames{1}))
 

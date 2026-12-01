@@ -36,7 +36,7 @@ switch numel(DataTemplate)
         
         LogicalVector=LogicalVector10min;
     otherwise
-        EasyInterp2(LogicalVector,size(DataTemplate,1),size(DataTemplate,2));
+        easyinterp2(LogicalVector,size(DataTemplate,1),size(DataTemplate,2));
 end
 
 

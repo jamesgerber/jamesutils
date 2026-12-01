@@ -37,7 +37,7 @@ function fill5090(Data,thresh1,color1,thresh2,color2)
     color1=rgb(color1);
     color2=rgb(color2);
     load worldindexed;
-    Data=fliplr(EasyInterp2(double(Data),4320,2160));
+    Data=fliplr(easyinterp2(double(Data),4320,2160));
     bmap=immap;
     backdata=rot90(im,3)+1;
     tmp=sort(nonzeros(Data));

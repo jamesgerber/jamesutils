@@ -1,4 +1,4 @@
-function varargout=PropagateLimits(varargin);
+function varargout=propagatelimits(varargin);
 % PROPAGATELIMITS - propagate limits from this figure to all "IonEFigures"
 %
 %  if 'Import' syntax is used, will return handle to the title.
@@ -12,7 +12,7 @@ InputFlag=varargin{1};
 switch(InputFlag)
     case 'Initialize'
         uicontrol('String','Export Limits','Callback', ...
-            'PropagateLimits(''Export'')','position',nextbuttoncoords);	
+            'propagatelimits(''Export'')','position',nextbuttoncoords);	
 
  case 'Export'
   %%% get the limits of this axis  
@@ -25,7 +25,7 @@ switch(InputFlag)
   for j=1:length(hall)
     if isequal(get(hall(j),'Tag'),'IonEFigure');
       % we have an "IonEFigure". Resize.
-      PropagateLimits('Import',hall(j),Xlim,Ylim);
+      propagatelimits('Import',hall(j),Xlim,Ylim);
     end
   end
   
@@ -102,7 +102,7 @@ ThisYLim=get(gca,'YLim');
         varargout{1}=ht;
         
     otherwise
-        error('syntax error in PropagateLimits.m');
+        error('syntax error in propagatelimits.m');
         
 end
 

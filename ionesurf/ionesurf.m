@@ -218,7 +218,7 @@ if ~isempty(ExtraCommands)
         [lat2D,lon2D]=ndgid(lat,long);
         
         
-        lml=LandMaskLogical(b);
+        lml=landmasklogical(b);
         b(~lml)=NaN;
         figure
       %  hm=gca;

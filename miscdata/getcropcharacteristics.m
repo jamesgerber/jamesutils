@@ -17,8 +17,8 @@ if nargin==0 & nargout==0;help(mfilename);return;end
 % get crop data
 persistent C D
 if isempty(C)
-    C=ReadGenericCSV([iddstring '/misc/cropdata.csv']);
-    D=ReadGenericCSV([iddstring '/misc/crop_kcals.csv']);
+    C=readgenericcsv([iddstring '/misc/cropdata.csv']);
+    D=readgenericcsv([iddstring '/misc/crop_kcals.csv']);
 end
 
 if ~isequal(C.CROPNAME,D.CROPNAME)

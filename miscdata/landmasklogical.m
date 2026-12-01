@@ -3,9 +3,9 @@ function LogicalVector=landmasklogical(DataTemplate)
 %
 %  Syntax
 %
-%      LogicalMatrix=LandMaskLogical - returns the 5 minute landmask
+%      LogicalMatrix=landmasklogical - returns the 5 minute landmask
 %
-%      LogicalMatrix=LandMaskLogical(DataTemplate) - returns a landmask of
+%      LogicalMatrix=landmasklogical(DataTemplate) - returns a landmask of
 %        the size of DataTemplate (if DataTemplate is 5 or 10 mins)
 
 persistent LogicalLandMaskVector
@@ -45,18 +45,18 @@ switch numel(DataTemplate)
             [Long,Lat,Data]=aOpenNetCDF(LANDMASK_30MIN);
         catch
             warning(' didn''t find LANDMASK_30MIN.  downsampling 5min landmask. ')
-            lml=LandMaskLogical;
+            lml=landmasklogical;
             Data=lml(1:6:end,1:6:end);
         end
         LogicalVector=(Data>0);
     case 144*72 %2.5 degrees
 
-        lml=LandMaskLogical;
+        lml=landmasklogical;
         Data=aggregate_rate(lml,30);     
         LogicalVector=(Data>=0.5);
         
 %     case 1080*540
-%         lml=LandMaskLogical;
+%         lml=landmasklogical;
 %         data=aggregate_quantity(lml,4);
 %         LogicalVector=(data>=0.5);
     case 4320*8640 % 5minute
@@ -66,7 +66,7 @@ LogicalVector=x.landmask5km;  % no idea which is is called a vector.
         
     otherwise
         warning('don''t have a landmask at this size.  trying ...')
-        lml=EasyInterp2(LandMaskLogical,size(DataTemplate,1),size(DataTemplate,2),'nearest');
+        lml=easyinterp2(landmasklogical,size(DataTemplate,1),size(DataTemplate,2),'nearest');
         LogicalVector=lml>0.5; 
 end
 
