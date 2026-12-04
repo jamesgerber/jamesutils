@@ -1,20 +1,20 @@
-function B=EasyInterp2(A,rows,cols,method)
-% EasyInterp2 - interpolate 2-dimensional matrix with easy syntax
+function B=easyinterp2(A,rows,cols,method)
+% easyinterp2 - interpolate 2-dimensional matrix with easy syntax
 %
 % SYNTAX
-%     B=EasyInterp2(A,n); B is A expanded to n times original size
+%     B=easyinterp2(A,n); B is A expanded to n times original size
 %
-%     B=EasyInterp2(A,n,method); B is A expanded to n times original size
+%     B=easyinterp2(A,n,method); B is A expanded to n times original size
 %     using method
 %   
-%     B=EasyInterp2(A,rows,cols); B is A stretched to size rows x cols
+%     B=easyinterp2(A,rows,cols); B is A stretched to size rows x cols
 %
-%     B=EasyInterp2(A,rows,cols, method); B is A stretched to size rows x
+%     B=easyinterp2(A,rows,cols, method); B is A stretched to size rows x
 %     cols using method
 %
-%     B=EasyInterp2(A); B is A stretched to size 4320x2160
+%     B=easyinterp2(A); B is A stretched to size 4320x2160
 %
-%     EasyInterp2 is designed to make interp2, the built in 2-d matrix
+%     easyinterp2 is designed to make interp2, the built in 2-d matrix
 %     interpolation function, more accessible. It can be used to stretch a
 %     small data set to a greater size if needed, or a vice versa, and
 %     will return the entered matrix exactly as-was if its dimensions match
@@ -22,7 +22,7 @@ function B=EasyInterp2(A,rows,cols,method)
 %     this.
 %
 % EXAMPLE
-% B=EasyInterp2(magic(5,5),4320,2160,'linear');
+% B=easyinterp2(magic(5,5),4320,2160,'linear');
 %
 
 if (nargin==1)

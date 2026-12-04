@@ -18,8 +18,8 @@ Data=double(Data);
 if (size(Data,2)>size(Data,1))
     Data=rot90(Data,3);
 end
-Data=EasyInterp2(Data,4320,2160,method);
-mask=LandMaskLogical;
+Data=easyinterp2(Data,4320,2160,method);
+mask=landmasklogical;
 newData=Data;
 outData=Data;
 fit=0;

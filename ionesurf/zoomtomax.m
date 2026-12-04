@@ -17,9 +17,9 @@ InputFlag=varargin{1};
 switch(InputFlag)
     case 'Initialize'
         uicontrol('String','Zoom to max','Callback', ...
-            'ZoomToMax(''ZoomIn'')','position',NextButtonCoords);
+            'zoomtomax(''ZoomIn'')','position',nextbuttoncoords);
         uicontrol('String','Zoom Out','Callback', ...
-            'ZoomToMax(''ZoomOut'');','position',NextButtonCoords);
+            'zoomtomax(''ZoomOut'');','position',nextbuttoncoords);
         
     case 'ZoomIn'
         % find maximum, zoom in       
@@ -119,8 +119,8 @@ switch(InputFlag)
       axis(UDS.DataAxisHandle,[LongVal*adhocfactor-DeltaLong LongVal*adhocfactor+DeltaLong LatVal-DeltaLat LatVal+DeltaLat]./UDS.ScaleToDegrees);
   
         
-        %        [CountryNumber,CountryName]=GetCountry5min(LongVal*UDS.ScaleToDegrees,LatVal*UDS.ScaleToDegrees);
-        [CountryNumber,CountryName]=GetCountry5min(LongVal,LatVal);
+        %        [CountryNumber,CountryName]=getcountry5min(LongVal*UDS.ScaleToDegrees,LatVal*UDS.ScaleToDegrees);
+        [CountryNumber,CountryName]=getcountry5min(LongVal,LatVal);
  
         disp(CountryName)
  
@@ -131,7 +131,7 @@ switch(InputFlag)
     case 'ZoomOut'
         
         try
-            CanMap=CheckForMappingToolbox;
+            CanMap=checkformappingtoolbox;
         catch
             disp(['problem with Mapping Toolbox check in ' mfilename]);
             CanMap=0;

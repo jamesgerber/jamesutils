@@ -91,8 +91,12 @@ switch lower(nanflag)
         x=aggregate_quantity(big,N,'kill',smallclass);
         small=x./correctionfactor;
     case {'sum'}
+        correctiondata=aggregate_rate(isnan(big),N,'kill',smallclass);
+
         big(isnan(big))=0;
         small=aggregate_quantity(big,N,'kill',smallclass);
+        
+        small(correctiondata==1)=nan;
     otherwise
         error(' syntax of aggregate_quantity has been changed ');
 end

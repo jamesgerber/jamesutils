@@ -11,7 +11,7 @@ InputFlag=varargin{1};
 switch(InputFlag)
     case 'Initialize'
         uicontrol('String','Zoom to min','Callback', ...
-            'ZoomToMin(''ZoomIn'')','position',NextButtonCoords);
+            'ZoomToMin(''ZoomIn'')','position',nextbuttoncoords);
     case 'ZoomIn'
         % find minimum, zoom in
         
@@ -106,8 +106,8 @@ switch(InputFlag)
       axis(UDS.DataAxisHandle,[LongVal-DeltaLong LongVal+DeltaLong LatVal-DeltaLat LatVal+DeltaLat]./UDS.ScaleToDegrees);
   
         
-        %        [CountryNumber,CountryName]=GetCountry5min(LongVal*UDS.ScaleToDegrees,LatVal*UDS.ScaleToDegrees);
-        [CountryNumber,CountryName]=GetCountry5min(LongVal,LatVal);
+        %        [CountryNumber,CountryName]=getcountry5min(LongVal*UDS.ScaleToDegrees,LatVal*UDS.ScaleToDegrees);
+        [CountryNumber,CountryName]=getcountry5min(LongVal,LatVal);
  
         disp(CountryName)
  

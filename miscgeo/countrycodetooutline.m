@@ -72,7 +72,7 @@ if isstr(countrycode)
             
             path = [iddstring 'AdminBoundary2010/Raster_NetCDF/' ...
                 '3_M3lcover_5min/admincodes.csv'];
-            admincodes = ReadGenericCSV(path);
+            admincodes = readgenericcsv(path);
             
             % build list of 5-letter/number codes for state-level entries and a
             % list of 3-letter/number codes for country-level entries

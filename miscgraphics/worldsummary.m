@@ -14,7 +14,7 @@ InputFlag=varargin{1};
 switch(InputFlag)
     case 'Initialize'
         uicontrol('String','Summary','Callback', ...
-            'WorldSummary(''MakeSummary'')','position',NextButtonCoords);
+            'worldsummary(''MakeSummary'')','position',nextbuttoncoords);
     case 'MakeSummary'
         
         ha=get(gcbf,'CurrentAxes');
@@ -54,7 +54,7 @@ switch(InputFlag)
             LongVal=xx(RowIndex,ColumnIndex);
             LatVal=yy(RowIndex,ColumnIndex);
         end
-        [CountryNumber,CountryName]=GetCountry5min(LongVal,LatVal);
+        [CountryNumber,CountryName]=getcountry5min(LongVal,LatVal);
         
         figure
         h1=subplot(321);

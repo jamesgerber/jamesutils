@@ -56,7 +56,7 @@ function [Hotspot,Tradeoff,GI]=hotspot(area,goodthingperha,badthingperha,percent
 %       [HS,TO]=Hotspot(area(ii).*fma(ii),yield(ii),Napp_per_ha(ii),20);
 %       disp([ int2str(HS.RG*100) '% of maize produced with 20% of applied N/ha in US']);
 %
-%       ii=LandMaskLogical;
+%       ii=landmasklogical;
 %       [HS,TO]=Hotspot(area(ii).*fma(ii),1,Napp_per_ha(ii),20);
 %       disp([ int2str(TO.RB*100) '% of N goes on 20% of maize crop area in world']);
 %       [HS,TO]=Hotspot(area(ii).*fma(ii),yield(ii),Napp_per_ha(ii),20);

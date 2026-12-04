@@ -12,7 +12,7 @@ InputFlag=varargin{1};
 switch(InputFlag)
     case 'Initialize'
         uicontrol('String','Export Color Axis','Callback', ...
-            'PropagateCaxis(''Export'')','position',NextButtonCoords);	
+            'PropagateCaxis(''Export'')','position',nextbuttoncoords);	
 
  case 'Export'
   %%% get the limits of this axis  
@@ -59,7 +59,7 @@ switch(InputFlag)
 % %         
 % %         varargout{1}=ht;
     otherwise
-        error('syntax error in PropagateLimits.m');
+        error('syntax error in propagatelimits.m');
         
 end
 

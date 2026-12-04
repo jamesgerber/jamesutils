@@ -59,7 +59,7 @@ end
 
 % now if there is any ocean, set it to zero.
 
-Mask=LandMaskLogical(Data);
+Mask=landmasklogical(Data);
 ii=find(Mask==0);
 Data(ii)=0;
 

@@ -3,7 +3,7 @@ function sage=getoutlines
 SystemGlobals;
 path = [IoneDataDir 'AdminBoundary2005/Raster_NetCDF/' ...
     '3_M3lcover_5min/admincodes.csv'];
-admincodes = ReadGenericCSV(path);
+admincodes = readgenericcsv(path);
 
 sagecodes = unique(admincodes.SAGE_ADMIN);
 

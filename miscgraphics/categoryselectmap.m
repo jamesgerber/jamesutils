@@ -54,7 +54,7 @@ bmax=-9;
 if (nargin<3)
     load worldindexed
     bmap=immap;
-    backdata=EasyInterp2(flipud(rot90(im)),size(Data,1),size(Data,2));
+    backdata=easyinterp2(flipud(rot90(im)),size(Data,1),size(Data,2));
     bmax=length(immap)+1;
 end
 
@@ -145,8 +145,8 @@ selectCategory('Initialize');
 AddStatesCallback('Initialize');
 zoomButtons('Initialize');
 
-clear NextButtonCoords
-position=NextButtonCoords;
+clear nextbuttoncoords
+position=nextbuttoncoords;
 position(4)=100;
 ConsoleAxisHandle=axes('units','pixels','Position',position);
 set(ConsoleAxisHandle,'units','normalized');

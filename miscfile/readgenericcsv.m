@@ -1,20 +1,20 @@
-function DS=ReadGenericCSV(FileName,HeaderLines,Delimiter,AttemptNums,headerlineoverride);
-% ReadGenericCSV - Read in a CSV file - whatever is in the columns
+function DS=readgenericcsv(FileName,HeaderLines,Delimiter,AttemptNums,headerlineoverride);
+% readgenericcsv - Read in a CSV file - whatever is in the columns
 %
 %  Syntax
 %
-%     DS=ReadGenericCSV(FileName);   this will assume a single
+%     DS=readgenericcsv(FileName);   this will assume a single
 %     header line
 %
-%     DS=ReadGenericCSV(FileName,HeaderLines);
+%     DS=readgenericcsv(FileName,HeaderLines);
 %
-%     DS=ReadGenericCSV(FileName,HeaderLines,Delimiter);
+%     DS=readgenericcsv(FileName,HeaderLines,Delimiter);
 %
-%     DS=ReadGenericCSV(FileName,HeaderLines,Delimiter,AttemptNums);
+%     DS=readgenericcsv(FileName,HeaderLines,Delimiter,AttemptNums);
 %
-%     DS=ReadGenericCSV(FileName,HeaderLines,Delimiter,AttemptNums,headerline);
+%     DS=readgenericcsv(FileName,HeaderLines,Delimiter,AttemptNums,headerline);
 %
-%   ReadGenericCSV will read in a CSV file, and make a structure,
+%   readgenericcsv will read in a CSV file, and make a structure,
 %   where each field of the structure corresponds to one of the columns.
 %
 %   Delimiter is comma by default, but can become tab which is useful if
