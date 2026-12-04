@@ -28,7 +28,7 @@ function [Long,Lat,Raster,Areasqkm]=ShapeFileToRaster(S,FieldName,MatrixTemplate
 %      operate it on a shapefile which included a bunch of lakes.
 %
 %    Example
-%   S=shaperead([iddstring ...
+%   S=shaperead([getenv('IONE_DATA_DIR') ...
 %   'AdminBoundary2005/Vector_ArcGISShapefile/gladmin_m3lcover'])
 %
 %   %make a smaller shapefile just for demonstrating this code

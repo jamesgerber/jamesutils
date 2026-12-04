@@ -25,7 +25,7 @@ function Outline=getOECDincomeoutline(incomelevel)
 %   EXAMPLE
 %       NSG(getOECDincomeoutline('high'));
 %  
-path = [iddstring 'misc/wbiclass.csv'];
+path = [getenv('IONE_DATA_DIR') 'misc/wbiclass.csv'];
 WBI = readgenericcsv(path);
 
 WBIhtable = java.util.Properties;

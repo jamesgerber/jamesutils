@@ -82,11 +82,11 @@ a=plotimage;
 res=['size' num2str(size(a,1)) '_' num2str(size(a,2))];
 
 
-FileName=[iddstring '/misc/mask/OutputMask_colorbar_' res '_proj_' projection '.png'];
-FileNameNCB=[iddstring '/misc/mask/OutputMask_nocolorbar_' res '_proj_' projection '.png'];
-FileNameOceans=[iddstring '/misc/mask/OutputMask_oceans_' res '_proj_' projection '.png'];
-FileNameAgriMask=[iddstring '/misc/mask/OutputMask_agrimask_' res '_proj_' projection '.png'];
-FileNamePT=[iddstring '/misc/mask/OutputMask_PT_' res '_proj_' projection '.png'];
+FileName=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_colorbar_' res '_proj_' projection '.png'];
+FileNameNCB=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_nocolorbar_' res '_proj_' projection '.png'];
+FileNameOceans=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_oceans_' res '_proj_' projection '.png'];
+FileNameAgriMask=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_agrimask_' res '_proj_' projection '.png'];
+FileNamePT=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_PT_' res '_proj_' projection '.png'];
 
 a=imread(FileName);
 ancb=imread(FileNameNCB);

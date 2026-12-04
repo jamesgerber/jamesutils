@@ -24,16 +24,16 @@ res=callpersonalpreferences('printingres')
 try
     switch res
         case '-r150'
-            a=imread([iddstring '/misc/mask/OutputMaskr150.png']);
+            a=imread([getenv('IONE_DATA_DIR') '/misc/mask/OutputMaskr150.png']);
         case '-r300'
-            a=imread([iddstring '/misc/mask/OutputMaskr300.png']);
+            a=imread([getenv('IONE_DATA_DIR') '/misc/mask/OutputMaskr300.png']);
         case '-r600'
-            a=imread([iddstring '/misc/mask/OutputMaskr600.png']);
+            a=imread([getenv('IONE_DATA_DIR') '/misc/mask/OutputMaskr600.png']);
         otherwise
             error(['don''t know this resolution.'])
     end
 catch
-    error(['need masks in ' iddstring '/misc/mask/OutputMaskr600.png']);
+    error(['need masks in ' getenv('IONE_DATA_DIR') '/misc/mask/OutputMaskr600.png']);
 end
 
 

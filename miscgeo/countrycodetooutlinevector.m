@@ -62,7 +62,7 @@ if isstr(countrycode)
     if isempty(snu_htable);
         
         % if the hash table doesn't exist, try to load it from misc folder
-        ht_path = [iddstring '/misc/admin_hashtable2010.mat'];
+        ht_path = [getenv('IONE_DATA_DIR') '/misc/admin_hashtable2010.mat'];
         if exist(ht_path) == 2
             eval(['load ' ht_path]);
             ctry_outlines=single(ctry_outlines);
@@ -73,7 +73,7 @@ if isstr(countrycode)
             % AdminBoundary data
         else
             
-            path = [iddstring 'AdminBoundary2010/Raster_NetCDF/' ...
+            path = [getenv('IONE_DATA_DIR') 'AdminBoundary2010/Raster_NetCDF/' ...
                 '3_M3lcover_5min/admincodes.csv'];
             admincodes = readgenericcsv(path);
             
@@ -90,7 +90,7 @@ if isstr(countrycode)
             sagecodes = unique(admincodes.SAGE_ADMIN);
             
             
-            path = [iddstring 'AdminBoundary2010/Raster_NetCDF/' ...
+            path = [getenv('IONE_DATA_DIR') 'AdminBoundary2010/Raster_NetCDF/' ...
                 '3_M3lcover_5min/admin_5min_r2.nc'];
             [DS] = OpenNetCDF(path);
             AdminGrid = DS.Data;
@@ -150,7 +150,7 @@ if isstr(countrycode)
                 ctry_htable.put(ccode,c);
             end
             
-            savepath = ['save ' iddstring '/misc/admin_hashtable2010.mat '...
+            savepath = ['save ' getenv('IONE_DATA_DIR') '/misc/admin_hashtable2010.mat '...
                 'snu_htable state_htable ctry_htable ctry_outlines'];
             eval(savepath);
             

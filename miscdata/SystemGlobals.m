@@ -2,7 +2,7 @@
 
 % Loads important files in IoNE Data directory for mapping
 % Look for file localMatlabPaths.m in path
-% if not found uses default ~/ionedata/
+% if not found uses default getenv('IONE_DATA_DIR')
 
 
 % Check for localMatlabPath.m file
@@ -34,61 +34,3 @@ WORLDCOUNTRIES_BRIC_NAFTASTATES_VECTORMAP_HIRES=[IoneDataDir 'AdminBoundary2010/
 
 ADMINBOUNDARY_VECTORMAP=WORLDCOUNTRIES_LEVEL0;
 ADMINBOUNDARY_VECTORMAP_HIRES=WORLDCOUNTRIES_BRIC_NAFTASTATES_VECTORMAP_HIRES;
-
-
-%%%% Old Version Deprecated
-
-%   if(ismac)
-%       username = getenv('USER');
-%   else
-%       username = getenv('username');
-%   end
-% switch username
-%     case 'muell512'
-% 
-%     case 'cass0131'
-% 
-%     case 'jsgerber'
-%         ADMINBOUNDARYMAP_5min    =[IoneDataDir 'AdminBoundary2005/Raster_NetCDF/2_States_5min/glctry.nc'];
-%         ADMINBOUNDARYMAP_5min_key=[IoneDataDir 'AdminBoundary2005/Raster_NetCDF/2_States_5min//PolitBoundary_Aug09.csv'];
-% 
-%     case 'dray'
-% 
-%     case 'jfoley'
-% 
-%     otherwise
-% 
-% end
-% switch username
-
-%     case 'lsloat'
-%         IoneDataDir=['~/ionedata/'];
-%     case {'muell512','cass0131','oconn568'   }
-%         IoneDataDir=['~/Library/IonE/data/'];
-%     case {'kbrauman'}
-%         IoneDataDir=['/Library/IonEdata/'];
-%     case {'emilydombeck','carlsonk'}
-%         IoneDataDir='~/Library/ionedata/';
-%     case 'jsgerber'
-%         IoneDataDir=['~/Public/ionedata/'];
-%     case 'sunx0170'
-%         IoneDataDir=['~/Program/ionedata/'];
-%     case 'oggxx008'
-%         IoneDataDir='~/ionedata/';
-%     case 'mattj'
-%         IoneDataDir=['C:\Users\mattj\Documents\UMN\ionedata\'];
-%     case 'pcwest'
-%         IoneDataDir= '~/Data/';
-%     otherwise
-%         IoneDataDir=['/ionedata/'];
-% end
-% 
-% if ispc==1
-%     %& isequal(getenv('username'),'engs0074')
-%     IoneDataDir=['C:\GLI\MATLAB\data\'];
-% end
-% 
-% 
-% if ismac==1 & ismalthus==1
-%    IoneDataDir=['/ionedata/'];
-% end

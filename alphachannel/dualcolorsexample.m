@@ -48,7 +48,7 @@ MixDualFigures croplandextent_2000_whiteout croplandgray_whiteout pastureextent_
 
 
 % make a topography figure
-S=OpenNetCDF([iddstring '/Climate/CRU_5min_elv.nc']);
+S=OpenNetCDF([getenv('IONE_DATA_DIR') '/Climate/CRU_5min_elv.nc']);
 elev=S.Data;
 elev(elev<-9000)=NaN;
 elev=elev+min(min(elev));
