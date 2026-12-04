@@ -3,3 +3,5 @@ settings.json
 
 __pycache__
 *.bak
+
+.asv
