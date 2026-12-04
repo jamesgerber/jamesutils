@@ -15,7 +15,7 @@ function output=Amazonia;
 %     
 %     y = logical(x);
 
-load([iddstring 'misc/watersheds/globe1.mat'])
+load([getenv('IONE_DATA_DIR') 'misc/watersheds/globe1.mat'])
 
 LogicalMatrix = zeros(4320,2160);
 

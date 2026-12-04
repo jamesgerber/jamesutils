@@ -3,4 +3,4 @@ function A=openidd(s)
 if isempty(strfind(s,'/'))
     s=['Crops2000/Crop/' s];
 end
-A=OpenNetCDF([iddstring s]);
+A=OpenNetCDF([getenv('IONE_DATA_DIR') s]);

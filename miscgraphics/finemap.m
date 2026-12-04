@@ -67,8 +67,8 @@ function varargout=finemap(cmap,lowercolor,uppercolor)
 
 if nargin==0
     disp(['Here are existing colormaps.  Built-in ones OK also.'])
-    ls([iddstring '/misc/colormaps/*.tiff']);
-    ls([iddstring '/misc/colormaps/*.m']);
+    ls([getenv('IONE_DATA_DIR') '/misc/colormaps/*.tiff']);
+    ls([getenv('IONE_DATA_DIR') '/misc/colormaps/*.m']);
     return
 end
 
@@ -209,7 +209,7 @@ function [cmap,Nsteps]=StringToMap(str);
 Nsteps=2048;
 
 try
-    cmap=ReadTiffCmap([iddstring '/misc/colormaps/' str '.tiff']);
+    cmap=ReadTiffCmap([getenv('IONE_DATA_DIR') '/misc/colormaps/' str '.tiff']);
     % first try matlab's built in functions (or any functions on the path)
     
 catch
@@ -240,7 +240,7 @@ catch
                 % erase the figure, reset the current colormap
                 
                 numfigs=length(allchild(0));
-                addpath([iddstring 'misc/colormaps'],'-end')
+                addpath([getenv('IONE_DATA_DIR') 'misc/colormaps'],'-end')
                 
                 if numfigs==0
                     % no figures exist.  so need to make a figure to

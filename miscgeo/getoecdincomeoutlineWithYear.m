@@ -29,7 +29,7 @@ function [Outline,ISOList,CountryNameList]=getoecdincomeoutlineWithYear(incomele
 %   EXAMPLE
 %       NSG(getOECDincomeoutline('high'));
 %
-%path = [iddstring 'misc/wbiclass.csv'];
+%path = [getenv('IONE_DATA_DIR') 'misc/wbiclass.csv'];
 %WBI = readgenericcsv(path);
 
 %a=readgenericcsv('/Users/jsgerber/sandbox/jsg169bb_ygot_IndYears/SocialCategories/WB/WB_OECDIncomeGroupsnq.txt',2,tab);

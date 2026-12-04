@@ -70,9 +70,9 @@ NSS.cmap=0*ones(size(colormap));%[1 1 1; 1 1 1];
 % lines of code to make sure there is a directory for the masks.
 
 datares=MatrixTemplateSize;
-if exist([iddstring '/misc/masknewgen']) ~=7
-    warndlg(['creating directory '  iddstring '/misc/masknewgen'])
-    mkdir([iddstring '/misc/masknewgen'])
+if exist([getenv('IONE_DATA_DIR') '/misc/masknewgen']) ~=7
+    warndlg(['creating directory '  getenv('IONE_DATA_DIR') '/misc/masknewgen'])
+    mkdir([getenv('IONE_DATA_DIR') '/misc/masknewgen'])
 end
 
 
@@ -92,14 +92,14 @@ filesize=['size' num2str(size(a,1)) '_' num2str(size(a,2))];
 ver=version;
 VerNo=ver(1)
 vs=['ver' VerNo '_'];  % ' vs '
-FileName=[iddstring '/misc/masknewgen/OutputMask_colorbar_' Region '_' datares '_' filesize 'nogridnostates.png'];
-FileNameWithStates=[iddstring '/misc/masknewgen/OutputMask_colorbarWithStateLines_' Region '_' datares '_' filesize 'nogridnostates.png'];
-FileNameNCB=[iddstring '/misc/masknewgen/OutputMask_nocolorbar_'  Region '_' datares  '_' filesize 'nogridnostates.png'];
-FileNameOceans=[iddstring '/misc/masknewgen/OutputMask_oceans_'  Region '_' datares  '_' filesize 'nogridnostates.png'];
-FileNameAgriMask=[iddstring '/misc/masknewgen/OutputMask_agrimask_'  Region '_' datares  '_' filesize 'nogridnostates.png'];
-FileNamePT=[iddstring '/misc/masknewgen/OutputMask_PT_'  Region '_' datares  '_' filesize 'nogridnostates.png'];  % panoply triangles
-FileNamePTL=[iddstring '/misc/masknewgen/OutputMask_PTL_'  Region '_' datares  '_' filesize 'nogridnostates.png'];  % panoply triangles
-FileNamePTR=[iddstring '/misc/masknewgen/OutputMask_PTR_'  Region '_' datares  '_' filesize 'nogridnostates.png'];  % panoply triangles
+FileName=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_colorbar_' Region '_' datares '_' filesize 'nogridnostates.png'];
+FileNameWithStates=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_colorbarWithStateLines_' Region '_' datares '_' filesize 'nogridnostates.png'];
+FileNameNCB=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_nocolorbar_'  Region '_' datares  '_' filesize 'nogridnostates.png'];
+FileNameOceans=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_oceans_'  Region '_' datares  '_' filesize 'nogridnostates.png'];
+FileNameAgriMask=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_agrimask_'  Region '_' datares  '_' filesize 'nogridnostates.png'];
+FileNamePT=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_PT_'  Region '_' datares  '_' filesize 'nogridnostates.png'];  % panoply triangles
+FileNamePTL=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_PTL_'  Region '_' datares  '_' filesize 'nogridnostates.png'];  % panoply triangles
+FileNamePTR=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_PTR_'  Region '_' datares  '_' filesize 'nogridnostates.png'];  % panoply triangles
 
 
 if exist(FileNameAgriMask)==2

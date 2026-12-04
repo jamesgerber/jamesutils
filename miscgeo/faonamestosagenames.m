@@ -23,7 +23,7 @@ end
 
 persistent  Group Cropname_FAO Cropname_monfreda itemcode;
 if isempty(itemcode)
-    fid=fopen([iddstring '/misc/Reconcile_Monfreda_FAO_cropnames.txt']);
+    fid=fopen([getenv('IONE_DATA_DIR') '/misc/Reconcile_Monfreda_FAO_cropnames.txt']);
     C=textscan(fid,'%s%s%s%s','Delimiter',tab);
     fclose(fid);
     itemcode=C{1};

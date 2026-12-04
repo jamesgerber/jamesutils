@@ -43,7 +43,7 @@ function [Hotspot,Tradeoff,GI]=hotspot(area,goodthingperha,badthingperha,percent
 %     allownegativevalues
 %  Example
 %
-%       S=OpenNetCDF([iddstring '/Fertilizer2000/maizeNapprate']);
+%       S=OpenNetCDF([getenv('IONE_DATA_DIR') '/Fertilizer2000/maizeNapprate']);
 %       Napp_per_ha=S.Data(:,:,1);
 %       S=getdata('maize');
 %       area=S.Data(:,:,1);

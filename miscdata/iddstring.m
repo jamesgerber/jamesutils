@@ -1,5 +1,5 @@
-function string=iddstring;
-% iddstring - user-specific location of ione data directory
+function string=getenv('IONE_DATA_DIR');
+% getenv('IONE_DATA_DIR') - user-specific location of ione data directory
 %
 %
 

@@ -89,7 +89,7 @@ function OS=NiceSurfGeneral(varargin)
 %   (hack to keep matlab from stealing focus)
 %  Example
 %
-%  S=OpenNetCDF([iddstring '/Crops2000/crops/maize_5min.nc'])
+%  S=OpenNetCDF([getenv('IONE_DATA_DIR') '/Crops2000/crops/maize_5min.nc'])
 %
 %  Area=S.Data(:,:,1);
 %  Yield=S.Data(:,:,2);
@@ -125,7 +125,7 @@ function OS=NiceSurfGeneral(varargin)
 %
 %   Example:
 %
-%  S=OpenNetCDF([iddstring '/Crops2000/crops/maize_5min.nc'])
+%  S=OpenNetCDF([getenv('IONE_DATA_DIR') '/Crops2000/crops/maize_5min.nc'])
 %
 %  Area=S.Data(:,:,1);
 %  Yield=S.Data(:,:,2);
@@ -1445,7 +1445,7 @@ switch lower(plotarea)
         longlatbox=[-30 60 20 45];
         filename=[filename '_MENA'];
     otherwise
-        load([iddstring '/misc/gadm1_lev0']);
+        load([getenv('IONE_DATA_DIR') '/misc/gadm1_lev0']);
         
         for j=1:length(S)
             names{j}=lower(S(j).NAME_ENGLI);
