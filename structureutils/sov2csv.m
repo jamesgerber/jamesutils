@@ -11,7 +11,7 @@ function sov2csv(a,filename,delimiter,startfields,excludefields,extralines,times
 % etc.
 %  will also handle a vos (vector of structures)
 %
-%
+% fixed with Deepseek in 2026
 
 if nargin<2
     help(mfilename)
@@ -47,7 +47,6 @@ end
 
 allfieldnames=fieldnames(a);
 
-D=delimiter;
 % going to reorder the fields
 
 listOfIdxExclude=[];
@@ -96,25 +95,6 @@ end
 
 
 
-%  WTF this seems completely awful - looks like I had some dumb logic
-%  because i write one less comma then there are fields ... but handled
-%  differently when rewriting below ..
-% fid=fopen(filename,'w');
-%
-% for m=1:(numel(listOfIdxInclude)-1)
-%
-%     fprintf(fid,'%s,',allfieldnames{listOfIdxInclude(m)})
-%
-%     tempfield=getfield(a,allfieldnames{listOfIdxInclude(m)});
-%
-%     isanumericalfield(m)= isnumeric(tempfield(1));
-%
-% end
-% fprintf(fid,'%s\n',allfieldnames{listOfIdxInclude(end)});
-% tempfield=getfield(a,allfieldnames{listOfIdxInclude(m)});
-% isanumericalfield(end+1)= isnumeric(tempfield(end)); % this used to be tempfield(1) ... seems like a bug.
-%
-
 fid=fopen(filename,'w');
 
 
@@ -138,43 +118,74 @@ end
 
 for m=1:(numel(listOfIdxInclude))
 
-    fprintf(fid,'%s',allfieldnames{listOfIdxInclude(m)});
+    fprintf(fid,'%s',sanitize_value(allfieldnames{listOfIdxInclude(m)}, delimiter));
 
     tempfield=getfield(a,allfieldnames{listOfIdxInclude(m)});
 
     isanumericalfield(m)= isnumeric(tempfield(1));
 
     if m<numel(listOfIdxInclude)
-        fprintf(fid,D);
+        fprintf(fid,delimiter);
     else
         fprintf(fid,'\n');
     end
 end
 
-for j=1:numel(getfield(a,allfieldnames{1}))
+firstfield=getfield(a,allfieldnames{listOfIdxInclude(1)});
+if iscell(firstfield)
+    nrows=numel(firstfield);        % cell of strings: one cell per record
+elseif ischar(firstfield)
+    nrows=size(firstfield,1);       % char matrix: one row per record
+else
+    nrows=numel(firstfield);        % numeric/other: one element per record
+end
 
-    for m=1:(numel(listOfIdxInclude)-1)
+for j=1:nrows
+    for m=1:numel(listOfIdxInclude)
+        if m>1
+            fprintf(fid,delimiter);
+        end
+
         thisfield=getfield(a,allfieldnames{listOfIdxInclude(m)});
 
-        if isanumericalfield(m)
-            fprintf(fid,['%f' D],thisfield(j));
+         if isanumericalfield(m)
+            fprintf(fid,'%f',thisfield(j));
+        elseif iscell(thisfield)
+            fprintf(fid,'%s',sanitize_value(thisfield{j},delimiter));
+        elseif ischar(thisfield)
+            fprintf(fid,'%s',sanitize_value(deblank(thisfield(j,:)),delimiter));
         else
-            fprintf(fid,['%s' D],thisfield{j});
+            fprintf(fid,'%s',sanitize_value(thisfield(j),delimiter));
         end
     end
-    m=m+1;
-    thisfield=getfield(a,allfieldnames{listOfIdxInclude(m)});
-
-
-    if isanumericalfield(m)
-        fprintf(fid,'%f\n',thisfield(j));
-    else
-        fprintf(fid,'%s\n',thisfield{j});
-    end
+    fprintf(fid,'\n');
 end
 
 
 
+
+function out = sanitize_value(value, delimiter)
+%sanitize_value Make a text value safe for a CSV field
+%   Quotes the value if it contains the delimiter, a double quote, or a
+%   line break, and doubles any embedded double quotes.
+% Based on RFC 4180 (standardization of CSV's)
+
+if isstring(value)
+    value = char(value);
+elseif ~ischar(value)
+    value = num2str(value);     % don't blow up on non-char cell contents
+end
+
+needsQuote = contains(value, delimiter) || ...
+             contains(value, '"') || ...
+             any(value == newline) || ...
+             any(value == sprintf('\r'));
+
+if needsQuote
+    out = ['"' strrep(value, '"', '""') '"'];
+else
+    out = value;
+end
 
 
 
