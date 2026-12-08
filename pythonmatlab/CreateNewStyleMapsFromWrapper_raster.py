@@ -60,8 +60,18 @@ print("pyproj:", pyproj.__version__)
 import utils.presentation_maps_utils as mapping_utils
 import utils.raster_utils as raster_utils
 import utils.vector_utils as vector_utils
+import utils.colorstring_to_colormap as colorstring_to_colormap
 
-import colorstring_to_colormap
+# next few lines of code from Claude, asked for advice on getting colormap_utils recognized.
+import sys
+sys.path.insert(0, "/Users/jsgerber/source/jamesutils/pythonmatlab")
+from pathlib import Path
+UTILS_DIR="/Users/jsgerber/source/jamesutils/pythonmatlab"
+
+if str(UTILS_DIR) not in sys.path:
+    sys.path.insert(0, str(UTILS_DIR))
+
+import colormap_utils
 
 
 ## set up output directory for maps

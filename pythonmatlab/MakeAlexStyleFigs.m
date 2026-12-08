@@ -233,12 +233,34 @@ end
 
 fclose(fid);
 
+%% replacing this:
+% if VectorFlag==1
+%     script='CreateNewStyleMapsFromWrapper_vector.py';
+% else
+%     script='CreateNewStyleMapsFromWrapper_raster.py';
+% end
+% pyrunfile([getenv("JAMES_UTILS_PATH") '/pythonmatlab/' script])
+%% with this (from Claude)
 if VectorFlag==1
     script='CreateNewStyleMapsFromWrapper_vector.py';
 else
     script='CreateNewStyleMapsFromWrapper_raster.py';
 end
-pyrunfile([getenv("JAMES_UTILS_PATH") '/pythonmatlab/' script])
+
+pyexe      = '/Users/jsgerber/.conda/envs/staticmaps_env/bin/python';
+scriptPath = fullfile(getenv("JAMES_UTILS_PATH"), 'pythonmatlab', script);
+
+% Run in a separate process so MATLAB's libraries (e.g. libexpat) aren't involved.
+% MPLBACKEND=Agg stops matplotlib from trying to open windows; 2>&1 captures errors.
+cmd = sprintf('MPLBACKEND=Agg "%s" "%s" 2>&1', pyexe, scriptPath);
+[status, out] = system(cmd);
+disp(out)
+if status ~= 0
+    error('Python script %s failed (exit code %d)', script, status);
+end
+%% end Claude section
+
+
 
 stack=dbstack;
 

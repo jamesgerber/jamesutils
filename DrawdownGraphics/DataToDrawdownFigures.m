@@ -210,12 +210,37 @@ PS.extend_cbar=extend_cbar;
 
 % now the tricky part ... the colormap
 
+% need to write a function to know how to treat different cases, cmap can
+% be a set of rgbs or a vector of hex codes or a matplotlib string or a
+% finemap string
+%N=FigureOutNatureOfNSScmap(NSS);
+
 if isfield(NSS,'hexmap')
     PS.cmap_string=NSS.hexmap;
 else
-    pyrun("import importlib, colormap_utils")
-    [cmap, ~] = pyrun("from colormap_utils import fetch_cmap; cmap_hex, cmap_rgb = fetch_cmap('neoncolorbar')", ["cmap_hex", "cmap_rgb"]);
-    cmap = cellstr(string(cmap));
+    %% sam wrote the following two lines designed to increase my baldness
+    % % pyrun("import importlib, colormap_utils")
+    % % [cmap, ~] = pyrun("from colormap_utils import fetch_cmap; cmap_hex, cmap_rgb = fetch_cmap('neoncolorbar')", ["cmap_hex", "cmap_rgb"]);
+    %% Claude, who loves my bald head, helped me get to here
+
+    pyexe    = "/Users/jsgerber/.conda/envs/staticmaps_env/bin/python";
+    utilsDir = "/Users/jsgerber/source/jamesutils/pythonmatlab";
+
+    cmd = sprintf('unset DYLD_LIBRARY_PATH DYLD_FALLBACK_LIBRARY_PATH; "%s" "%s" %s', ...
+        pyexe, fullfile(utilsDir, "get_cmap.py"), NSS.cmap);
+    [status, out] = system(cmd);
+    if status ~= 0
+        error("get_cmap.py failed:\n%s", out);
+    end
+
+    lines    = splitlines(strtrim(out));
+    s        = jsondecode(lines{end});   % last line = the JSON
+    cmap_hex = s.hex;                    % cell array of char
+    cmap_rgb = s.rgb;                    % N×3 double, ready for colormap()
+
+    %% end of claude stuff.  Note that claude also wrote get_cmap.py
+
+    cmap = cellstr(string(cmap_hex));
     N = length(cmap);
     % lets have 20 RGBs
     Nskip=ceil(N/20);

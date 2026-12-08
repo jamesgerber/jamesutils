@@ -9,10 +9,10 @@ function LogicalVector=landmasklogical(DataTemplate)
 %        the size of DataTemplate (if DataTemplate is 5 or 10 mins)
 
 persistent LogicalLandMaskVector
-LANDMASK_5_MIN=getenv("LANDMASK_5_MIN");
-LANDMASK_30_MIN=getenv("LANDMASK_30_MIN");
+LANDMASK_5MIN=getenv("LANDMASK_5MIN");
+LANDMASK_30MIN=getenv("LANDMASK_30MIN");
 if isempty(LogicalLandMaskVector)
-    [Long,Lat,Data]=opennetcdf(LANDMASK_5_MIN);
+    [Long,Lat,Data]=opennetcdf(LANDMASK_5MIN);
     LogicalLandMaskVector=(Data>0);
 end
 
@@ -42,7 +42,7 @@ switch numel(DataTemplate)
     case 720*360  %30min / .5 degree
         SystemGlobals
         try
-            [Long,Lat,Data]=aOpenNetCDF(LANDMASK_30_MIN);
+            [Long,Lat,Data]=OpenNetCDF(LANDMASK_30MIN);
         catch
             warning(' didn''t find LANDMASK_30MIN.  downsampling 5min landmask. ')
             lml=landmasklogical;
