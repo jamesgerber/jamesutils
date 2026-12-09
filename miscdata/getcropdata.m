@@ -36,7 +36,7 @@ end
 switch Year
     case 2000
         try
-            S=OpenNetCDF([iddstring '/Crops2000/crops/' DataString '_5min.nc']);
+            S=OpenNetCDF([getenv('IONE_DATA_DIR') '/Crops2000/crops/' DataString '_5min.nc']);
             iscrop=1;
         catch
             error([' can''t find ' DataString ' for Year ' int2str(Year)]);
@@ -44,7 +44,7 @@ switch Year
         
     case 2005
         try
-            S=OpenNetCDF([iddstring '/Crops'  int2str(Year)  '/crops/' ...
+            S=OpenNetCDF([getenv('IONE_DATA_DIR') '/Crops'  int2str(Year)  '/crops/' ...
                 DataString '_' int2str(Year) '_5min.nc']);
             iscrop=1;
         catch

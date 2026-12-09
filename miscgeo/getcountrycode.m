@@ -28,7 +28,7 @@ end
     
 if s~= 0    
 
-        [s,w]=unix(['grep -i "' countryname '" ' iddstring 'misc/countrycodes_RevD.txt']);
+        [s,w]=unix(['grep -i "' countryname '" ' getenv('IONE_DATA_DIR') 'misc/countrycodes_RevD.txt']);
 
 end
 

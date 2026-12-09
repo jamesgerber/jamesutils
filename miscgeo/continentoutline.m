@@ -71,7 +71,7 @@ switch ContinentName
 end
 
 
-load([iddstring '/misc/ContinentOutlineData.mat'])
+load([getenv('IONE_DATA_DIR') '/misc/ContinentOutlineData.mat'])
 
 ii=strmatch(ContinentName,UNREGION2,'exact');
 

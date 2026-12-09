@@ -22,7 +22,7 @@ function [wtmeanmap] = weightmeanmap(mapsarray, monthslist)
 % Example: (where you want the weighted mean of global winter temps)
 % 
 %       % load WorldClim avg temp maps
-%       DS = OpenNetCDF([iddstring 'Climate/WorldClim_5min_tmean.nc']);
+%       DS = OpenNetCDF([getenv('IONE_DATA_DIR') 'Climate/WorldClim_5min_tmean.nc']);
 %       
 %       % WorldClim is a 4-D matrix (lat, long, levels, data); convert to the
 %       % 3-D format that weightmeanmap wants

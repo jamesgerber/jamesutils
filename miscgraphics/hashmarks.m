@@ -20,7 +20,7 @@ function I=hashmarks(im,mask,color,space,width,dir,filename)
 % NSG defaults. Width argument can be challenging.
 %
 % EXAMPLES
-% S=OpenNetCDF([iddstring '/Crops2000/crops/maize_5min.nc']);
+% S=OpenNetCDF([getenv('IONE_DATA_DIR') '/Crops2000/crops/maize_5min.nc']);
 % cropgrid=S.Data(:,:,4);
 % I=hashmarks(hashmarks(cropgrid,(cropgrid>.5&cropgrid<=1.0)),(cropgrid>.9&cropgrid<=1.0),[0 0 255],8,2,0,'myhashmarks.png');
 %

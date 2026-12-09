@@ -34,10 +34,10 @@ iscrop=0;
 SystemGlobals
 switch lower(DataString)
     case {'croparea','cropdata'}
-        S=OpenNetCDF([iddstring 'Crops2000/' ...
+        S=OpenNetCDF([getenv('IONE_DATA_DIR') 'Crops2000/' ...
             'Cropland2000_5min.nc']);
    case {'pastarea','pasture'}
-        S=OpenNetCDF([iddstring 'Crops2000/' ...
+        S=OpenNetCDF([getenv('IONE_DATA_DIR') 'Crops2000/' ...
             'Pasture2000_5min.nc']);
         
     case 'tmi'
@@ -105,7 +105,7 @@ switch lower(DataString)
     otherwise
         %%%% assume that this is a cropname
         try
-            S=OpenNetCDF([iddstring '/Crops2000/crops/' DataString '_5min.nc']);
+            S=OpenNetCDF([getenv('IONE_DATA_DIR') '/Crops2000/crops/' DataString '_5min.nc']);
             iscrop=1;
         catch
             error([' haven''t coded in ' DataString]);

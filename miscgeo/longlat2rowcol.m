@@ -17,7 +17,7 @@ function [row,col,vectorindex]=longlat2rowcol(longpos,latpos,Long,Lat)
 %
 % EXAMPLE
 %
-%  s=opennetcdf([iddstring '/AdminBoundary2010/Raster_NetCDF/3_M3lcover_5min/admin_5min_r2.nc']);
+%  s=opennetcdf([getenv('IONE_DATA_DIR') '/AdminBoundary2010/Raster_NetCDF/3_M3lcover_5min/admin_5min_r2.nc']);
 %  [row,col,vectorindex]=longlat2rowcol(1.6358,42.5675,s.Data)
 %  S.Data(row,col)
 %  S.Data(row,col)
