@@ -46,8 +46,8 @@ return
 % Then put the two _alpha.png files into keynote to see the effect
 
 
-C=OpenNetCDF([iddstring '/Crops2000/Cropland2000_5min.nc']);
-P=OpenNetCDF([iddstring '/Crops2000/Pasture2000_5min.nc']);
+C=opennetcdf([iddstring '/Crops2000/Cropland2000_5min.nc']);
+P=opennetcdf([iddstring '/Crops2000/Pasture2000_5min.nc']);
 
 clear NSSBase
 NSSBase.coloraxis = [.99];

@@ -2,7 +2,7 @@ function [colormap,reversecolormap]=ReadCmapfunction(FileName);
 % READTIFFCMAP  Read in function-defined colormap
 %
 %  SYNTAX
-%   [colormap,reversecolormap]=ReadTiffCmap('kelp.m');
+%   [colormap,reversecolormap]=readtiffcmap('kelp.m');
 %  
 %   See finemap for a list of 'standard' colorbars
 %

@@ -28,7 +28,7 @@ for j=3:length(a)  %first two are self/parent dir
         if length(thisname) >3 & isequal(thisname(end-2:end),'.nc')
             disp(['converting ' thisname]);
             try
-                S=OpenNetCDF(thisname);
+                S=opennetcdf(thisname);
                 disp(['compressing ' thisname]);
                 dos(['gzip -f ' thisname])
             catch

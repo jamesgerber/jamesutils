@@ -20,7 +20,7 @@ function [LogicalInclude,FilteredData,AreaCutoff]=AreaFilter(AreaFraction,Data,p
 %   EXAMPLE:
 %  
 %  SystemGlobals
-%   S=OpenNetCDF([IoneDataDir '/Crops2000/crops/maize_5min.nc'])
+%   S=opennetcdf([IoneDataDir '/Crops2000/crops/maize_5min.nc'])
 % 
 %   Area=S.Data(:,:,1);
 %   Yield=S.Data(:,:,2);

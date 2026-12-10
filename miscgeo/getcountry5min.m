@@ -51,7 +51,7 @@ end
 % ctry=double(ctry);
 persistent x NumList NameList UnitNames
 if isempty(x)
-x=OpenNetCDF(ADMINBOUNDARYMAP_5min);
+x=opennetcdf(ADMINBOUNDARYMAP_5min);
 [NumList,NameList,UnitNames]=LoadPolitBoundary_5min;
 end
 

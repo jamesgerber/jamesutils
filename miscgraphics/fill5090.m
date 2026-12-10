@@ -10,7 +10,7 @@ function fill5090(Data,thresh1,color1,thresh2,color2)
 %
 %   Example:
 %
-%   S=OpenNetCDF([iddstring 'Crops2000/crops/maize_5min.nc'])
+%   S=opennetcdf([iddstring 'Crops2000/crops/maize_5min.nc'])
 %   tmp=S.Data(:,:,2);  %yield ... not area
 %   fill5090(tmp);
 %

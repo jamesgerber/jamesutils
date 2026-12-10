@@ -8,7 +8,7 @@ persistent DataLandMaskVector
 
 if isempty(DataLandMaskVector)
     SystemGlobals
-    [Long,Lat,Data]=OpenNetCDF(LANDMASK_5MIN);
+    [Long,Lat,Data]=opennetcdf(LANDMASK_5MIN);
     DataLandMaskVector=(Data>2);
 end
 LogicalVector=DataLandMaskVector;

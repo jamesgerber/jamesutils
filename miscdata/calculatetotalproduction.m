@@ -67,7 +67,7 @@ for j=1:length(cl)
     DryFraction=C.Dry_Fraction(ii);
     HarvestIndex=C.Harvest_Index(ii);
     AboveGroundFraction=C.Aboveground_Fraction(ii);
-    S=OpenNetCDF([iddstring '/Crops2000/crops/' cl{j} '_5min.nc']);
+    S=opennetcdf([iddstring '/Crops2000/crops/' cl{j} '_5min.nc']);
     Area=S.Data(:,:,1);
     Yield=S.Data(:,:,2);
     

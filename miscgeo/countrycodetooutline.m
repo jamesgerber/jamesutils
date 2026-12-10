@@ -89,7 +89,7 @@ if isstr(countrycode)
             
             path = [iddstring 'AdminBoundary2010/Raster_NetCDF/' ...
                 '3_M3lcover_5min/admin_5min_r2.nc'];
-            [DS] = OpenNetCDF(path);
+            [DS] = opennetcdf(path);
             AdminGrid = DS.Data;
             
             % Create hash table for AdminBoundary codes - this cuts down on the

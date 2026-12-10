@@ -1,6 +1,6 @@
 
-C=OpenNetCDF('/Library/IonE/data//Crops2000/Cropland2000_5min.nc');
-P=OpenNetCDF('/Library/IonE/data//Crops2000/Pasture2000_5min.nc');
+C=opennetcdf('/Library/IonE/data//Crops2000/Cropland2000_5min.nc');
+P=opennetcdf('/Library/IonE/data//Crops2000/Pasture2000_5min.nc');
 
 personalpreferences('printingres' , '-r600' ) 
 
@@ -48,7 +48,7 @@ MixDualFigures croplandextent_2000_whiteout croplandgray_whiteout pastureextent_
 
 
 % make a topography figure
-S=OpenNetCDF([iddstring '/Climate/CRU_5min_elv.nc']);
+S=opennetcdf([iddstring '/Climate/CRU_5min_elv.nc']);
 elev=S.Data;
 elev(elev<-9000)=NaN;
 elev=elev+min(min(elev));

@@ -209,7 +209,7 @@ function [cmap,Nsteps]=StringToMap(str);
 Nsteps=2048;
 
 try
-    cmap=ReadTiffCmap([iddstring '/misc/colormaps/' str '.tiff']);
+    cmap=readtiffcmap([iddstring '/misc/colormaps/' str '.tiff']);
     % first try matlab's built in functions (or any functions on the path)
     
 catch

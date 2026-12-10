@@ -89,7 +89,7 @@ function OS=NiceSurfGeneral(varargin)
 %   (hack to keep matlab from stealing focus)
 %  Example
 %
-%  S=OpenNetCDF([iddstring '/Crops2000/crops/maize_5min.nc'])
+%  S=opennetcdf([iddstring '/Crops2000/crops/maize_5min.nc'])
 %
 %  Area=S.Data(:,:,1);
 %  Yield=S.Data(:,:,2);
@@ -125,7 +125,7 @@ function OS=NiceSurfGeneral(varargin)
 %
 %   Example:
 %
-%  S=OpenNetCDF([iddstring '/Crops2000/crops/maize_5min.nc'])
+%  S=opennetcdf([iddstring '/Crops2000/crops/maize_5min.nc'])
 %
 %  Area=S.Data(:,:,1);
 %  Yield=S.Data(:,:,2);

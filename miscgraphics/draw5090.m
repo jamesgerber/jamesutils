@@ -11,7 +11,7 @@ function draw5090(Data,tolerance,thresh1,color1,thresh2,color2)
 %
 %   Example:
 %
-%   S=OpenNetCDF([iddstring 'Crops2000/crops/maize_5min.nc'])
+%   S=opennetcdf([iddstring 'Crops2000/crops/maize_5min.nc'])
 %   tmp=S.Data(:,:,2);  %yield ... not area
 %   draw5090(tmp);
 %

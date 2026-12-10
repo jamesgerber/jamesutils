@@ -42,7 +42,7 @@ switch numel(DataTemplate)
     case 720*360  %30min / .5 degree
         SystemGlobals
         try
-            [Long,Lat,Data]=OpenNetCDF(LANDMASK_30MIN);
+            [Long,Lat,Data]=opennetcdf(LANDMASK_30MIN);
         catch
             warning(' didn''t find LANDMASK_30MIN.  downsampling 5min landmask. ')
             lml=landmasklogical;

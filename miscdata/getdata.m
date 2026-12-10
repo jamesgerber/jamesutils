@@ -34,78 +34,78 @@ iscrop=0;
 SystemGlobals
 switch lower(DataString)
     case {'croparea','cropdata'}
-        S=OpenNetCDF([iddstring 'Crops2000/' ...
+        S=opennetcdf([iddstring 'Crops2000/' ...
             'Cropland2000_5min.nc']);
    case {'pastarea','pasture'}
-        S=OpenNetCDF([iddstring 'Crops2000/' ...
+        S=opennetcdf([iddstring 'Crops2000/' ...
             'Pasture2000_5min.nc']);
         
     case 'tmi'
-        S=OpenNetCDF([IoneDataDir 'Climate/' ...
+        S=opennetcdf([IoneDataDir 'Climate/' ...
             'WorldClimDerivedData/TMI.nc']);
         
     case 'gdd0'
-        S=OpenNetCDF([IoneDataDir 'Climate/' ...
+        S=opennetcdf([IoneDataDir 'Climate/' ...
             'WorldClimDerivedData/GDD0.nc']);
     case 'totc1'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/TOTC_LevelD1']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/TOTC_LevelD1']);
         
     case 'totc2'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/TOTC_LevelD2']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/TOTC_LevelD2']);
         
     case 'totc3'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/TOTC_LevelD3']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/TOTC_LevelD3']);
         
     case 'totc4'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/TOTC_LevelD4']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/TOTC_LevelD4']);
         
     case 'totc5'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/TOTC_LevelD5']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/TOTC_LevelD5']);
         
     case {'totc_30','c30'}
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/TOTC_30']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/TOTC_30']);
         
     case {'totc_avg','totc'}
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/TOTC_avg']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/TOTC_avg']);
         
     case 'bulk1'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/BULK_LevelD1']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/BULK_LevelD1']);
         
     case 'bulk2'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/BULK_LevelD2']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/BULK_LevelD2']);
         
     case 'bulk3'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/BULK_LevelD3']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/BULK_LevelD3']);
         
     case 'bulk4'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/BULK_LevelD4']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/BULK_LevelD4']);
         
     case 'bulk5'
-        S=OpenNetCDF([IoneDataDir 'ISRICProcessed/BULK_LevelD5']);
+        S=opennetcdf([IoneDataDir 'ISRICProcessed/BULK_LevelD5']);
         
     case {'percapitagdp'}
-        S=OpenNetCDF([IoneDataDir 'misc/PerCapitaGDPv10.nc']);
+        S=opennetcdf([IoneDataDir 'misc/PerCapitaGDPv10.nc']);
         
         
     case {'hwsd_categoricalcsqi','categoricalcsqi','csqi'}
-        S=OpenNetCDF([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI.nc']);
+        S=opennetcdf([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI.nc']);
         
     case {'hwsd_categoricalcsqi_ar1'}
-        S=OpenNetCDF([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI_Ar1.nc']);
+        S=opennetcdf([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI_Ar1.nc']);
         
     case {'hwsd_categoricalcsqi_ar2'}
-        S=OpenNetCDF([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI_Ar2.nc']);
+        S=opennetcdf([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI_Ar2.nc']);
         
     case {'hwsd_categoricalcsqi_br1'}
-        S=OpenNetCDF([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI_br1.nc']);
+        S=opennetcdf([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI_br1.nc']);
         
     case {'hwsd_categoricalcsqi_br2'}
-        S=OpenNetCDF([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI_br2.nc']);
+        S=opennetcdf([IoneDataDir 'harmonisedsoils/HWSD_CategoricalCSQI_br2.nc']);
         
     otherwise
         %%%% assume that this is a cropname
         try
-            S=OpenNetCDF([iddstring '/Crops2000/crops/' DataString '_5min.nc']);
+            S=opennetcdf([iddstring '/Crops2000/crops/' DataString '_5min.nc']);
             iscrop=1;
         catch
             error([' haven''t coded in ' DataString]);

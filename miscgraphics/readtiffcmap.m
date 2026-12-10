@@ -1,8 +1,8 @@
-function [colormap,reversecolormap]=ReadTiffCmap(FileName);
+function [colormap,reversecolormap]=readtiffcmap(FileName);
 % READTIFFCMAP  Read in a tiff file colorbar preview
 %
 %  SYNTAX
-%   [colormap,reversecolormap]=ReadTiffCmap('MyColorBar.tiff');
+%   [colormap,reversecolormap]=readtiffcmap('MyColorBar.tiff');
 %  
 %   See finemap for a list of 'standard' colorbars
 %
