@@ -1,20 +1,20 @@
-function DS=readgenericcsv(FileName,HeaderLines,Delimiter,AttemptNums,headerlineoverride);
-% readgenericcsv - Read in a CSV file - whatever is in the columns
+function DS=ReadGenericCSV(FileName,HeaderLines,Delimiter,AttemptNums,headerlineoverride);
+% ReadGenericCSV - Read in a CSV file - whatever is in the columns
 %
 %  Syntax
 %
-%     DS=readgenericcsv(FileName);   this will assume a single
+%     DS=ReadGenericCSV(FileName);   this will assume a single
 %     header line
 %
-%     DS=readgenericcsv(FileName,HeaderLines);
+%     DS=ReadGenericCSV(FileName,HeaderLines);
 %
-%     DS=readgenericcsv(FileName,HeaderLines,Delimiter);
+%     DS=ReadGenericCSV(FileName,HeaderLines,Delimiter);
 %
-%     DS=readgenericcsv(FileName,HeaderLines,Delimiter,AttemptNums);
+%     DS=ReadGenericCSV(FileName,HeaderLines,Delimiter,AttemptNums);
 %
-%     DS=readgenericcsv(FileName,HeaderLines,Delimiter,AttemptNums,headerline);
+%     DS=ReadGenericCSV(FileName,HeaderLines,Delimiter,AttemptNums,headerline);
 %
-%   readgenericcsv will read in a CSV file, and make a structure,
+%   ReadGenericCSV will read in a CSV file, and make a structure,
 %   where each field of the structure corresponds to one of the columns.
 %
 %   Delimiter is comma by default, but can become tab which is useful if
@@ -61,14 +61,14 @@ end
 fid=fopen(FileName);
 
 for m=1:(HeaderLines-1)
-    x=fgetl(fid)
+    x=fgetl(fid);
     fprintf(1,'%s\n',x);
 end
 
 headerline=fgetl(fid);
 
-%disp(['****** here is the headerline: ******'])
-%    fprintf(1,'%s\n',headerline);
+disp(['****** here is the headerline: ******'])
+    fprintf(1,'%s\n',headerline);
 
 headerline=FixUpHeaderline(headerline);
 
@@ -115,13 +115,13 @@ for j=1:length(dvals);
     
     if isnan(dvals(j))
         %it's a string
-        formatstring=[formatstring '%s'];
+        formatstring=[formatstring '%q'];
     else
         %it's a number
         if AttemptNums==1
             formatstring=[formatstring '%f'];
         else
-            formatstring=[formatstring '%s'];
+            formatstring=[formatstring '%q'];
         end
     end
     
@@ -130,7 +130,7 @@ end
 
 fclose(fid);
 
-if length( find(formatstring=='%') )== (length(find(xline==Delimiter))+1)
+if length( find(formatstring=='%') )== numel(VC)
     
     fid=fopen(FileName);
     C=textscan(fid,formatstring,'Delimiter',Delimiter,'HeaderLines',HeaderLines,'EmptyValue',NaN);
@@ -141,7 +141,7 @@ else
   
     legacy=1
     if legacy==1
-        discrepancy=(length(find(xline==Delimiter))+1)-length( find(formatstring=='%') );
+        discrepancy=numel(VC)-length( find(formatstring=='%') );
     
         for j=1:(discrepancy);
             formatstring=[formatstring '%s'];
@@ -192,9 +192,9 @@ if AttemptNums==0
             end
             
             if NumericFlag==1
-                DS=setfield(DS,makesafelocal(ThisName),NumVector);
+                DS=setfield(DS,ThisName,NumVector);
             else
-                DS=setfield(DS,makesafelocal(ThisName),Contents);
+                DS=setfield(DS,ThisName,Contents);
             end
             origfieldnames{j}=ThisName;
         end
@@ -235,9 +235,7 @@ else
     end
 end
 
-if numel(FieldNameStructure.Vector)==1
-    return
-end
+
 
 %% is final field the same length as the others?
 ThisName=makesafestring(FieldNameStructure.Vector{j});
@@ -258,7 +256,7 @@ if ~isequal(length(getfield(DS,ThisName)),length(getfield(DS,PrevName)))
         
         if isnumeric(lastfield)
             warning([' adding Nan to last element of ' ThisName ]);
-            lastfield(numel(prevfield))=nan;
+            lastfield(numel(prevfeld))=nan;
         elseif iscell(lastfield)
             warning([' adding {''} to last element of ' ThisName ]);
             lastfield(numel(prevfield))={''};
@@ -301,26 +299,6 @@ if isequal(xline(end),Delimiter)
 end
 
 
-ii=find(xline==Delimiter);
-
-
-
-
-
-%stick a one on the beginning, and an N on the end.
-% cumbersome, but then we can loop into the part where we make a structure
-ii(2:length(ii)+1)=ii;
-ii(1)=0;
-ii(end+1)=length(xline)+1;
-
-for j=1:length(ii)-1;
-    VC{j}=xline(ii(j)+1 : ii(j+1)-1);
-end
-
-
-function out=makesafelocal(in)
-% remove things that can't be ain a structure name.  functionally like
-% makesafestring but that makes changes that could break something
-
-out=strrep(in,':','');
-out=strrep(out,'?','');
+% split on delimiters that are not inside double quotes
+C=textscan(xline,'%q','Delimiter',Delimiter);
+VC=C{1}(:).';
