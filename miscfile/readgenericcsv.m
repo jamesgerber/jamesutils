@@ -133,7 +133,7 @@ fclose(fid);
 if length( find(formatstring=='%') )== numel(VC)
     
     fid=fopen(FileName);
-    C=textscan(fid,formatstring,'Delimiter',Delimiter,'HeaderLines',HeaderLines,'EmptyValue',NaN);
+    C=textscan(fid,formatstring,'Delimiter',Delimiter,'HeaderLines',HeaderLines);
     fclose(fid);
 else
     
@@ -144,17 +144,17 @@ else
         discrepancy=numel(VC)-length( find(formatstring=='%') );
     
         for j=1:(discrepancy);
-            formatstring=[formatstring '%s'];
+            formatstring=[formatstring '%q'];
         end
     else
         formatstring='';
 
         for j=1:length(find(headerline==Delimiter))+1
-            formatstring=[formatstring '%s'];
+            formatstring=[formatstring '%q'];
         end
     end    
     fid=fopen(FileName);
-    C=textscan(fid,formatstring,'Delimiter',Delimiter,'HeaderLines',HeaderLines,'EmptyValue',NaN);
+    C=textscan(fid,formatstring,'Delimiter',Delimiter,'HeaderLines',HeaderLines);
     fclose(fid);
     
     
@@ -168,21 +168,31 @@ if AttemptNums==0
             ThisName=makesafestring(FieldNameStructure.Vector{j});
             Contents=C{j};
             
-            %let's see if we can turn these values into doubles
-            NumValue=str2double(Contents{1});
-            if ~isnan(NumValue)
-                % first element is a number.  Now try to get all of them:
-                NumVector=str2double(Contents);
-                if any(isnan(NumVector))
-                    NumericFlag=0;
-                    kk=find(isnan(NumVector));
-                    disp(['attempted to interpret ' ThisName ' as numbers. ' ...
-                        'Found a problem starting in line ' int2str(kk(1))]);
-                else
-                    NumericFlag=1;
+            % Convert what we can to numbers. Treat missing values as NaN
+            % and only fall back to text if a non-missing value is text.
+            if iscell(Contents)
+                isChar = cellfun(@ischar, Contents);
+                if ~all(isChar)
+                    Contents(~isChar) = {''};
                 end
+
+                trimmed = strtrim(Contents);
+                isMissing = cellfun(@isempty, trimmed) | ...
+                    ismember(lower(trimmed), ...
+                    {'na', 'n/a', 'nan', 'null', 'none', '...'});
+
+                NumVector = str2double(trimmed);
             else
-                NumericFlag=0;
+                NumVector = double(Contents);
+                isMissing = isnan(NumVector);
+            end
+
+            nonMissing = ~isMissing;
+            if any(nonMissing) && all(~isnan(NumVector(nonMissing)))
+                NumericFlag = 1;
+                NumVector(isMissing) = NaN;
+            else
+                NumericFlag = 0;
             end
             
             try
@@ -237,35 +247,24 @@ end
 
 
 
-%% is final field the same length as the others?
-ThisName=makesafestring(FieldNameStructure.Vector{j});
-PrevName=makesafestring(FieldNameStructure.Vector{j-1});
+%% Make sure every field has the same number of rows.
+if isstruct(DS)
+    fn = fieldnames(DS);
+    n = 0;
 
-if ~isequal(length(getfield(DS,ThisName)),length(getfield(DS,PrevName)))
-    
-    warndlg(['Last vector not the right size.  this usually happens when the very last element of the file is a ' ...
-        'comma because the last column/row of the .csv was blank.  easiest way' ...
-        'to fix is to put an extra comma at the end.  see notes in this file' ...
-        'for some unix tricks on dealing with this.  Or, add a dummy value to the' ...
-        ' .csv    For now, going to fix it.']);
-        %!echo "," > comma.tmp
-        %!cat testdataset.csv comma.tmp > trythis.csv
-        
-        lastfield=getfield(DS,ThisName)
-        prevfield=getfield(DS,PrevName);
-        
-        if isnumeric(lastfield)
-            warning([' adding Nan to last element of ' ThisName ]);
-            lastfield(numel(prevfeld))=nan;
-        elseif iscell(lastfield)
-            warning([' adding {''} to last element of ' ThisName ]);
-            lastfield(numel(prevfield))={''};
-        else
-            error(' didn''t know I could have this kind of field here')
+    for k = 1:numel(fn)
+        n = max(n, numel(DS.(fn{k})));
+    end
+
+    for k = 1:numel(fn)
+        if numel(DS.(fn{k})) < n
+            if isnumeric(DS.(fn{k}))
+                DS.(fn{k})(n) = NaN;
+            elseif iscell(DS.(fn{k}))
+                DS.(fn{k}){n} = '';
+            end
         end
-        
-        DS=setfield(DS,ThisName,lastfield);
-        
+    end
 end
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
