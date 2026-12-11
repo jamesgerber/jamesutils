@@ -133,7 +133,7 @@ fclose(fid);
 if length( find(formatstring=='%') )== numel(VC)
     
     fid=fopen(FileName);
-    C=textscan(fid,formatstring,'Delimiter',Delimiter,'HeaderLines',HeaderLines);
+    C=textscan(fid,formatstring,'Delimiter',Delimiter,'HeaderLines',HeaderLines,'EmptyValue',NaN);
     fclose(fid);
 else
     
@@ -144,17 +144,17 @@ else
         discrepancy=numel(VC)-length( find(formatstring=='%') );
     
         for j=1:(discrepancy);
-            formatstring=[formatstring '%q'];
+            formatstring=[formatstring '%s'];
         end
     else
         formatstring='';
 
         for j=1:length(find(headerline==Delimiter))+1
-            formatstring=[formatstring '%q'];
+            formatstring=[formatstring '%s'];
         end
     end    
     fid=fopen(FileName);
-    C=textscan(fid,formatstring,'Delimiter',Delimiter,'HeaderLines',HeaderLines);
+    C=textscan(fid,formatstring,'Delimiter',Delimiter,'HeaderLines',HeaderLines,'EmptyValue',NaN);
     fclose(fid);
     
     
@@ -168,31 +168,43 @@ if AttemptNums==0
             ThisName=makesafestring(FieldNameStructure.Vector{j});
             Contents=C{j};
             
-            % Convert what we can to numbers. Treat missing values as NaN
-            % and only fall back to text if a non-missing value is text.
-            if iscell(Contents)
-                isChar = cellfun(@ischar, Contents);
-                if ~all(isChar)
-                    Contents(~isChar) = {''};
-                end
-
-                trimmed = strtrim(Contents);
-                isMissing = cellfun(@isempty, trimmed) | ...
-                    ismember(lower(trimmed), ...
-                    {'na', 'n/a', 'nan', 'null', 'none', '...'});
-
-                NumVector = str2double(trimmed);
-            else
-                NumVector = double(Contents);
-                isMissing = isnan(NumVector);
+            % Find the first non-empty value. If it is numeric, try to
+            % convert the whole column; empty and common missing markers
+            % become NaN instead of forcing the entire column to text.
+            firstIdx = 1;
+            while firstIdx <= numel(Contents) && isempty(Contents{firstIdx})
+                firstIdx = firstIdx + 1;
             end
 
-            nonMissing = ~isMissing;
-            if any(nonMissing) && all(~isnan(NumVector(nonMissing)))
-                NumericFlag = 1;
-                NumVector(isMissing) = NaN;
-            else
+            if firstIdx > numel(Contents)
                 NumericFlag = 0;
+            else
+                NumValue = str2double(Contents{firstIdx});
+                if isnan(NumValue)
+                    NumericFlag = 0;
+                else
+                    NumVector = str2double(Contents);
+                    if any(isnan(NumVector))
+                        bad = find(isnan(NumVector));
+                        badContents = Contents(bad);
+                        isBadMissing = cellfun('isempty', badContents) | ...
+                            strcmp(badContents, '...') | ...
+                            strcmpi(badContents, 'NA') | ...
+                            strcmpi(badContents, 'N/A') | ...
+                            strcmpi(badContents, 'NaN') | ...
+                            strcmpi(badContents, 'NULL') | ...
+                            strcmpi(badContents, 'none');
+
+                        if all(isBadMissing)
+                            NumericFlag = 1;
+                            NumVector(bad) = NaN;
+                        else
+                            NumericFlag = 0;
+                        end
+                    else
+                        NumericFlag = 1;
+                    end
+                end
             end
             
             try
@@ -247,24 +259,35 @@ end
 
 
 
-%% Make sure every field has the same number of rows.
-if isstruct(DS)
-    fn = fieldnames(DS);
-    n = 0;
+%% is final field the same length as the others?
+ThisName=makesafestring(FieldNameStructure.Vector{j});
+PrevName=makesafestring(FieldNameStructure.Vector{j-1});
 
-    for k = 1:numel(fn)
-        n = max(n, numel(DS.(fn{k})));
-    end
-
-    for k = 1:numel(fn)
-        if numel(DS.(fn{k})) < n
-            if isnumeric(DS.(fn{k}))
-                DS.(fn{k})(n) = NaN;
-            elseif iscell(DS.(fn{k}))
-                DS.(fn{k}){n} = '';
-            end
+if ~isequal(length(getfield(DS,ThisName)),length(getfield(DS,PrevName)))
+    
+    warndlg(['Last vector not the right size.  this usually happens when the very last element of the file is a ' ...
+        'comma because the last column/row of the .csv was blank.  easiest way' ...
+        'to fix is to put an extra comma at the end.  see notes in this file' ...
+        'for some unix tricks on dealing with this.  Or, add a dummy value to the' ...
+        ' .csv    For now, going to fix it.']);
+        %!echo "," > comma.tmp
+        %!cat testdataset.csv comma.tmp > trythis.csv
+        
+        lastfield=getfield(DS,ThisName)
+        prevfield=getfield(DS,PrevName);
+        
+        if isnumeric(lastfield)
+            warning([' adding Nan to last element of ' ThisName ]);
+            lastfield(numel(prevfeld))=nan;
+        elseif iscell(lastfield)
+            warning([' adding {''} to last element of ' ThisName ]);
+            lastfield(numel(prevfield))={''};
+        else
+            error(' didn''t know I could have this kind of field here')
         end
-    end
+        
+        DS=setfield(DS,ThisName,lastfield);
+        
 end
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
