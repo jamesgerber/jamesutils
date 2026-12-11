@@ -16,6 +16,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 ## plotting libraries
 
+# debugging why so slow from matlab
+import sys, os
+print("python:", sys.executable)
+print("cwd:   ", os.getcwd())
+print("PROJ:  ", os.environ.get("PROJ_DATA"), os.environ.get("PROJ_LIB"))
+
+
 # this makes plots not appear later. (I hope)
 plt.ioff()
 

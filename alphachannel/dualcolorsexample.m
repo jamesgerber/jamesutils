@@ -104,7 +104,7 @@ OSS=nsg(elev,NSS);
 % NSS.colorbarpercent='on';
 % NSS.caxis=[0 100]
 % 
-% %[LogicalInclude,filteredmap]=AreaFilter(totalarea,...
+% %[LogicalInclude,filteredmap]=areafilter(totalarea,...
 % %    cerealya,0.95);
 % 
 % NiceSurfGeneral(P.Data*100, NSS);

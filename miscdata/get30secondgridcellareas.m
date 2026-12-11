@@ -2,12 +2,12 @@ function [Longout,Latout,ThirtySecGridCellAreasha]=get30secondgridcellareas(indi
 % Get30secondGridCellAreas determine area in centered grids that are 5min x 5min
 %
 %  Syntax
-%      [Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+%      [Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
 %
-%      FiveMinGridCellAreas=GetFiveMinGridCellAreas;
+%      FiveMinGridCellAreas=getfivemingridcellareas;
 %
 %
-%      FiveMinGridCellAreas=GetFiveMinGridCellAreas(ii);  will return the
+%      FiveMinGridCellAreas=getfivemingridcellareas(ii);  will return the
 %      areas evaluated only according to the index matrix ii.  ii may be
 %      logical or an array of indices.
 %

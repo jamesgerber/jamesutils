@@ -35,7 +35,7 @@ function [ContourMask,CutoffValue,NumContours,RecLevel,CS,Areas]=...
 %
 %     kkDQ=(landmasklogical & C.Data(:,:,1) >0 & C.Data(:,:,1) < 9e9 ...
 %         & C.Data(:,:,2) >0 & C.Data(:,:,2) < 9e9);
-%     Production=C.Data(:,:,1).*C.Data(:,:,2).*GetFiveMinGridCellAreas;
+%     Production=C.Data(:,:,1).*C.Data(:,:,2).*getfivemingridcellareas;
 %     kkDQ=(kkDQ & isfinite(Production));
 %     Production(~kkDQ)=0;
 %     

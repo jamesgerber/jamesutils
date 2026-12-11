@@ -1,21 +1,21 @@
-function [LogicalInclude,FilteredData,AreaCutoff]=AreaFilter(AreaFraction,Data,p)
-%  AreaFilter  - Filter out data below cumulative percentage of area
+function [LogicalInclude,FilteredData,AreaCutoff]=areafilter(AreaFraction,Data,p)
+%  areafilter  - Filter out data below cumulative percentage of area
 %
 %   SYNTAX:
 %
 %
-%      [LogicalInclude]=AreaFilter(AreaFraction); returns logical array
+%      [LogicalInclude]=areafilter(AreaFraction); returns logical array
 %      corresponding to points to be included inside area filter
 %
-%      [LogicalInclude]=AreaFilter(AreaFraction,p)
+%      [LogicalInclude]=areafilter(AreaFraction,p)
 %
-%      [LogicalInclude,FilteredData]=AreaFilter(AreaFraction,Data); will
+%      [LogicalInclude,FilteredData]=areafilter(AreaFraction,Data); will
 %      choose an area cutoff AC such that inclusion of all grid cells with
 %      cultivated area greater than or equal to AC comprises 95% of all
 %      cultivated area.   p=1 means there is no filtering.
 %
 %      [LogicalInclude,FilteredData,AreaCutoff]=...
-%         AreaFilter(AreaFraction,Data,p);
+%         areafilter(AreaFraction,Data,p);
 %
 %   EXAMPLE:
 %  
@@ -24,13 +24,13 @@ function [LogicalInclude,FilteredData,AreaCutoff]=AreaFilter(AreaFraction,Data,p
 % 
 %   Area=S.Data(:,:,1);
 %   Yield=S.Data(:,:,2);
-%    [LogicalInclude90,FilteredYield]=AreaFilter(Area,Yield,0.90);
+%    [LogicalInclude90,FilteredYield]=areafilter(Area,Yield,0.90);
 %NiceSurf(FilteredYield,'Yield Maize 90','tons/ha',[0 12],'revsummer','90')
-%    [LogicalInclude95,FilteredYield]=AreaFilter(Area,Yield,0.95);
+%    [LogicalInclude95,FilteredYield]=areafilter(Area,Yield,0.95);
 %NiceSurf(FilteredYield,'Yield Maize 95','tons/ha',[0 12],'revsummer','95')
-%    [LogicalInclude50,FilteredYield]=AreaFilter(Area,Yield,0.5);
+%    [LogicalInclude50,FilteredYield]=areafilter(Area,Yield,0.5);
 %NiceSurf(FilteredYield,'Yield Maize 50','tons/ha',[0 12],'revsummer','50')
-%    [LogicalInclude50,FilteredYield]=AreaFilter(Area,Yield,1);
+%    [LogicalInclude50,FilteredYield]=areafilter(Area,Yield,1);
 %NiceSurf(FilteredYield,'Yield Maize 100','tons/ha',[0 12],'revsummer','100')
 %
 %
@@ -59,7 +59,7 @@ if nanmax(nanmax(AreaFraction(ii)))>2
     disp(['This appears to be actual area, not area fraction'])
     CultivatedArea=AreaFraction;
 else
-    [Long,Lat,FiveMinGridCellAreas]=GetFiveMinGridCellAreas;
+    [Long,Lat,FiveMinGridCellAreas]=getfivemingridcellareas;
     CultivatedArea=AreaFraction.*FiveMinGridCellAreas;
 end
 

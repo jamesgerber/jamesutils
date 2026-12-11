@@ -52,7 +52,7 @@ SumArea=DataBlank;
 SumNPP=DataBlank;
 SumNonHarvestedDryProduction=DataBlank;
 
-fma=GetFiveMinGridCellAreas;
+fma=getfivemingridcellareas;
 
 for j=1:length(cl)
     %

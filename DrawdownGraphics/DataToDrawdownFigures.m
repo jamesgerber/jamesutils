@@ -197,8 +197,14 @@ if numel(raster)<=prod(2160*4320*4)
 % end
 extend_cbar='neither';
 
-fullMAPS_DIRstart=[outputfolder];
-
+%fullMAPS_DIRstart=[outputfolder]; had this before but want full path.
+try
+    a=what(outputfolder);
+    fullMAPS_DIRstart=a.path;
+catch
+    fullMAPS_DIRstart=[outputfolder]; had this before but want full path.
+end
+%fullMAPS_DIRstart='~/temp/temp'
 clear PS
 PS.MAPS_DIR=[fullMAPS_DIRstart '/FigsStyledFor2026/'];
 PS.map_filename=filenameroot;
