@@ -1,6 +1,7 @@
 import sys, json
 from colormap_utils import fetch_cmap
 
+
 cmap_hex, cmap_rgb = fetch_cmap(sys.argv[1])
 print(json.dumps({
     "hex": [str(h) for h in cmap_hex],

@@ -248,12 +248,11 @@ if VectorFlag==1
 else
     script='CreateNewStyleMapsFromWrapper_raster.py';
 end
-pyexe      = '/Users/jsgerber/.conda/envs/staticmaps_env/bin/python';
+
 scriptPath = fullfile(getenv("JAMES_UTILS_PATH"), 'pythonmatlab', script);
 % Run in a separate process so MATLAB's libraries (e.g. libexpat) aren't involved.
-% HEADLESS=1 tells the script not to open figure windows; 2>&1 captures errors.
-cmd = sprintf('HEADLESS=1 "%s" "%s" 2>&1', pyexe, scriptPath);
-tic
+% MPLBACKEND=Agg stops matplotlib from trying to open windows; 2>&1 captures errors.
+cmd = sprintf('MPLBACKEND=Agg "%s" "%s" 2>&1', getenv("PYTHON_PATH"), scriptPath);
 [status, out] = system(cmd);
 toc
 disp(out)
