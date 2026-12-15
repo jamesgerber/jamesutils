@@ -248,12 +248,11 @@ if VectorFlag==1
 else
     script='CreateNewStyleMapsFromWrapper_raster.py';
 end
-pyexe      = '/Users/jsgerber/.conda/envs/staticmaps_env/bin/python';
+
 scriptPath = fullfile(getenv("JAMES_UTILS_PATH"), 'pythonmatlab', script);
 % Run in a separate process so MATLAB's libraries (e.g. libexpat) aren't involved.
-% HEADLESS=1 tells the script not to open figure windows; 2>&1 captures errors.
-cmd = sprintf('HEADLESS=1 "%s" "%s" 2>&1', pyexe, scriptPath);
-tic
+% MPLBACKEND=Agg stops matplotlib from trying to open windows; 2>&1 captures errors.
+cmd = sprintf('MPLBACKEND=Agg "%s" "%s" 2>&1', getenv("PYTHON_PATH"), scriptPath);
 [status, out] = system(cmd);
 toc
 disp(out)
@@ -294,13 +293,16 @@ OutputData.mapcreated=string(datetime("now"));
 ii=(-1455:1454)+7762/2;
 jj=(-604:0)+3947;
 
+anew=atransp;
+alphtranspnew=alphatransp;
+
 nr = min(numel(jj), size(aleglight,1)-80);   % rows from 81:end
 nc = min(numel(ii), size(aleglight,2));      % cols from 81:end
 
 jj = jj(1:nr);                               % crop the index ranges to fit
 ii = ii(1:nc);
 
-anew(jj,ii,:) = aleglight(81:80+nr,:,:);
-alphtranspnew(jj,ii) = alphaleglight(81:80+nr,:,:);
+anew(jj,ii,:) = aleglight(81:80+nr,1:nc,:);
+alphtranspnew(jj,ii) = alphaleglight(81:80+nr,1:nc);
 
 imwrite(anew,[PS.MAPS_DIR filesep PS.map_filename '_map_legend_NOT_FOR_KEYNOTE.png'],'Alpha',alphtranspnew);
