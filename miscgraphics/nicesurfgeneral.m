@@ -612,12 +612,12 @@ if isequal(lower(modifycolormap),'stretch');
         % tmp01=Data(ii);
         % coloraxis=[min(tmp01) max(tmp01)];
     end
-    cmap=StretchColorMap(cmap,coloraxis(1),coloraxis(2),stretchcolormapcentervalue);
+    cmap=stretchcolormap(cmap,coloraxis(1),coloraxis(2),stretchcolormapcentervalue);
     
     % this ugly bit of code catches a problem below.  need coloraxes to get
     % cmap, but certain 1-element values of cmap which act as flags lead to
     % code below for which you need to define both below.  it would be much
-    % better to move StretchColorMap as well as TruncateColorMap below the
+    % better to move stretchcolormap as well as TruncateColorMap below the
     % length(coloraxis)<2 code.   #nicetodo ...
 end
 
@@ -739,7 +739,7 @@ switch lower(sink)
     case {'','default','none'}
         % do nothing
     case {'nonagplaces'}
-        mm=AgriMaskLogical;
+        mm=agrimasklogical;
         mm=~mm;
         if ~isoctave
             ii=easyinterp2(mm,size(Data,1),size(Data,2),'nearest');

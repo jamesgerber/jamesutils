@@ -208,8 +208,11 @@ end
 clear PS
 PS.MAPS_DIR=[fullMAPS_DIRstart '/FigsStyledFor2026/'];
 PS.map_filename=filenameroot;
-PS.data_min = min(raster, [], 'all'); % TODO cmap ranges
-PS.data_max = max(raster, [], 'all'); % TODO 
+
+PS.data_min=NSS.caxis(1);
+PS.data_max=NSS.caxis(2);
+%PS.data_min = min(raster, [], 'all'); % TODO cmap ranges
+%PS.data_max = max(raster, [], 'all'); % TODO 
 PS.cbar_title=titlestring;
 PS.cbar_units=unitsstring;
 PS.extend_cbar=extend_cbar;

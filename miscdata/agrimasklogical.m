@@ -1,4 +1,4 @@
-function LogicalVector=AgriMaskLogical(DataTemplate);
+function LogicalVector=agrimasklogical(DataTemplate);
 % AGRIMASKLOGICAL -  logical array of standard (5 min) landmask
 
 if nargin==0

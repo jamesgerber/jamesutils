@@ -155,7 +155,7 @@ OutputFig('Force',FileNameOceans,NSS.Resolution);
 close
 % now the agri-mask colormap
 
-ii=AgriMaskLogical;
+ii=agrimasklogical;
 jj=landmasklogical;
 kk=(jj & ~ii);
 k=double(kk);

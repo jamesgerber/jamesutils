@@ -20,7 +20,7 @@ function newmap=TruncateColorMap(cmap,cmin,cmax);
 %   NSS.colormap=NewMap;
 %   NiceSurfGeneral(DelYield,NSS)
 %
-%  See Also StretchColorMap
+%  See Also stretchcolormap
 if cmin*cmax > 0
   error([' cmin cmax the same sign.']);
 end

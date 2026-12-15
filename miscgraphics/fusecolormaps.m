@@ -20,11 +20,11 @@ function cmap=fusecolormaps(cmap1,cmap2,glue);
 %    NSS.Units='tons/ha';
 %   fakedata=Yield-5;
 %   
-% NewMap=StretchColorMap(cmap1,-5,15);
+% NewMap=stretchcolormap(cmap1,-5,15);
 %   nsgfast(fakedata,'cmap',NewMap,'caxis',[-5 15])
-% NewMap=StretchColorMap(cmap2,-5,15);
+% NewMap=stretchcolormap(cmap2,-5,15);
 %   nsgfast(fakedata,'cmap',NewMap,'caxis',[-5 15])
-% NewMap=StretchColorMap(cmapfused,-5,15);
+% NewMap=stretchcolormap(cmapfused,-5,15);
 %   nsgfast(fakedata,'cmap',NewMap,'caxis',[-5 15])%
     
 if nargin==0
