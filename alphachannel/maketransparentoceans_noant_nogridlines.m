@@ -95,11 +95,11 @@ approxdpi2012=1200*size(a,1)/6334;
 res=['size' num2str(size(a,1)) '_' num2str(size(a,2))];
 
 
-FileName=[iddstring '/misc/mask/OutputMask_colorbar_' res '_gridoff.png'];
-FileNameNCB=[iddstring '/misc/mask/OutputMask_nocolorbar_' res '_gridoff.png'];
-FileNameOceans=[iddstring '/misc/mask/OutputMask_oceans_' res '_gridoff.png'];
-FileNameAgriMask=[iddstring '/misc/mask/OutputMask_agrimask_' res '_gridoff.png'];
-FileNamePT=[iddstring '/misc/mask/OutputMask_PT_' res '_gridoff.png'];
+FileName=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_colorbar_' res '_gridoff.png'];
+FileNameNCB=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_nocolorbar_' res '_gridoff.png'];
+FileNameOceans=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_oceans_' res '_gridoff.png'];
+FileNameAgriMask=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_agrimask_' res '_gridoff.png'];
+FileNamePT=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_PT_' res '_gridoff.png'];
 
 try
     a=imread(FileName);

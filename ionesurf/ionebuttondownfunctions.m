@@ -46,8 +46,8 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 function PointSummaryButtonDownCallback(src,event)
 
-geo0=load([iddstring '/AdminBoundary2020/gadm36_level0raster5minVer0.mat']);
-geo1=load([iddstring '/AdminBoundary2020/gadm36_level1raster5minVer0.mat']);
+geo0=load([getenv('IONE_DATA_DIR') '/AdminBoundary2020/gadm36_level0raster5minVer0.mat']);
+geo1=load([getenv('IONE_DATA_DIR') '/AdminBoundary2020/gadm36_level1raster5minVer0.mat']);
 
 if strcmp(get(src,'SelectionType'),'normal')
     

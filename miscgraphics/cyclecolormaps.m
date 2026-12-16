@@ -5,7 +5,7 @@ if nargin==0
 end
 figure(hfig)
 
-a=dir([iddstring '/misc/colormaps/*.tiff']);
+a=dir([getenv('IONE_DATA_DIR') '/misc/colormaps/*.tiff']);
 
 tag=get(hfig,'tag')
 

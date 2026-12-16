@@ -31,4 +31,4 @@ end
 
 ContinentMap=map;
 
-save([iddstring 'misc/ContinentMap'],'ContinentMap','NameList','testmap')
+save([getenv('IONE_DATA_DIR') 'misc/ContinentMap'],'ContinentMap','NameList','testmap')

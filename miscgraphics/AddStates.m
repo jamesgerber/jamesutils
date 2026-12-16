@@ -79,7 +79,7 @@ try
             Countries=load(WORLDCOUNTRIES_LEVEL0_HIRES);
             States=load(WORLDCOUNTRIES_LEVEL0_HIRES);
         case 3
-            Countries=load([iddstring '/AdminBoundary2010/AgPlacesRev1.mat']);
+            Countries=load([getenv('IONE_DATA_DIR') '/AdminBoundary2010/AgPlacesRev1.mat']);
             States.lat=NaN;
             States.long=NaN;
             

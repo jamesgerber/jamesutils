@@ -7,7 +7,7 @@ function [names,FAOnames,FAOnums]=cropnames(j)
 % crop names
 % name=cropnames(j) - get the crop name at index j
 
-fid=fopen([iddstring 'misc/Reconcile_Monfreda_FAO_cropnames.txt'],'r');
+fid=fopen([getenv('IONE_DATA_DIR') 'misc/Reconcile_Monfreda_FAO_cropnames.txt'],'r');
 C = textscan(fid,'%s%s%s%s','Delimiter',tab,'HeaderLines',1);
 fclose(fid);
 

@@ -73,7 +73,7 @@ if nargin==4
                 end
                     
             case {'geo','geography','map','state','states'}
-                load([iddstring 'AdminBoundary2010/Raster_NetCDF/2_States_5min/ncmat/glctry.mat'])
+                load([getenv('IONE_DATA_DIR') 'AdminBoundary2010/Raster_NetCDF/2_States_5min/ncmat/glctry.mat'])
                 differentialindex=datablank;
                 differentialindex(scatterindex)=DS.Data(scatterindex);
                 

@@ -9,4 +9,4 @@ end
 
 SageNumberMap=map;
 
-save([iddstring 'misc/SageNumberCountryMap'],'SageNumberMap','NameList')
+save([getenv('IONE_DATA_DIR') 'misc/SageNumberCountryMap'],'SageNumberMap','NameList')

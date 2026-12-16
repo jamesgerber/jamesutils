@@ -96,21 +96,21 @@ approxdpi2012=1200*size(a,1)/6334;
 printres=['size' num2str(size(a,1)) '_' num2str(size(a,2))];
 
 
-% FileName=[iddstring '/misc/mask/OutputMask_colorbar_' res 'nogridnostates.png'];
-% FileNameNCB=[iddstring '/misc/mask/OutputMask_nocolorbar_' res 'nogridnostates.png'];
-% FileNameOceans=[iddstring '/misc/mask/OutputMask_oceans_' res 'nogridnostates.png'];
-% FileNameAgriMask=[iddstring '/misc/mask/OutputMask_agrimask_' res 'nogridnostates.png'];
-% FileNamePT=[iddstring '/misc/mask/OutputMask_PT_' res 'nogridnostates.png'];
+% FileName=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_colorbar_' res 'nogridnostates.png'];
+% FileNameNCB=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_nocolorbar_' res 'nogridnostates.png'];
+% FileNameOceans=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_oceans_' res 'nogridnostates.png'];
+% FileNameAgriMask=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_agrimask_' res 'nogridnostates.png'];
+% FileNamePT=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_PT_' res 'nogridnostates.png'];
 
 
-FileName=[iddstring '/misc/masknewgen/OutputMask_colorbar_' Region '_' datares '_' printres 'nogridnostates.png'];
-FileNameWithStates=[iddstring '/misc/masknewgen/OutputMask_colorbarWithStateLines_' Region '_' datares '_' printres 'nogridnostates.png'];
-FileNameNCB=[iddstring '/misc/masknewgen/OutputMask_nocolorbar_'  Region '_' datares  '_' printres 'nogridnostates.png'];
-FileNameOceans=[iddstring '/misc/masknewgen/OutputMask_oceans_'  Region '_' datares  '_' printres 'nogridnostates.png'];
-FileNameAgriMask=[iddstring '/misc/masknewgen/OutputMask_agrimask_'  Region '_' datares  '_' printres 'nogridnostates.png'];
-FileNamePT=[iddstring '/misc/masknewgen/OutputMask_PT_'  Region '_' datares  '_' printres 'nogridnostates.png'];  % panoply triangles
-FileNamePTL=[iddstring '/misc/masknewgen/OutputMask_PTL_'  Region '_' datares  '_' printres 'nogridnostates.png'];  % panoply triangles
-FileNamePTR=[iddstring '/misc/masknewgen/OutputMask_PTR_'  Region '_' datares  '_' printres 'nogridnostates.png'];  % panoply triangles
+FileName=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_colorbar_' Region '_' datares '_' printres 'nogridnostates.png'];
+FileNameWithStates=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_colorbarWithStateLines_' Region '_' datares '_' printres 'nogridnostates.png'];
+FileNameNCB=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_nocolorbar_'  Region '_' datares  '_' printres 'nogridnostates.png'];
+FileNameOceans=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_oceans_'  Region '_' datares  '_' printres 'nogridnostates.png'];
+FileNameAgriMask=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_agrimask_'  Region '_' datares  '_' printres 'nogridnostates.png'];
+FileNamePT=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_PT_'  Region '_' datares  '_' printres 'nogridnostates.png'];  % panoply triangles
+FileNamePTL=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_PTL_'  Region '_' datares  '_' printres 'nogridnostates.png'];  % panoply triangles
+FileNamePTR=[getenv('IONE_DATA_DIR') '/misc/masknewgen/OutputMask_PTR_'  Region '_' datares  '_' printres 'nogridnostates.png'];  % panoply triangles
 
 
 

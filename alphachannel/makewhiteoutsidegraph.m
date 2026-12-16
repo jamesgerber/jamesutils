@@ -21,13 +21,13 @@ a=plotimage;
 res=['size' num2str(size(a,1)) '_' num2str(size(a,2))];
 
 
-FileName=[iddstring '/misc/mask/OutputMask_colorbar_' res '.png'];
+FileName=[getenv('IONE_DATA_DIR') '/misc/mask/OutputMask_colorbar_' res '.png'];
 
 
 %try
    a=imread(FileName);
 %catch
-%    error(['need masks in ' iddstring '/misc/mask/OutputMaskr600.png']);
+%    error(['need masks in ' getenv('IONE_DATA_DIR') '/misc/mask/OutputMaskr600.png']);
 %end
 
 

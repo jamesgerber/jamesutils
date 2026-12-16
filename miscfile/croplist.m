@@ -4,7 +4,7 @@ function CropList=CropList(DirString,flag);
 % SYNTAX
 % CropList=CropList(DirString,flag) - return a cell array of the names of
 % all the crop gridsfound in the specified directory in
-% <iddstring>/Crops2000/crops.  If flag is 'limited', don't include rainfed
+% <getenv('IONE_DATA_DIR')>/Crops2000/crops.  If flag is 'limited', don't include rainfed
 % or income-limited crops; if flag is 'all', include all.  If flag is
 % unspecified, default is 'limited'.
 
@@ -18,14 +18,14 @@ end
 
 
 
-a=dir([iddstring '/Crops2000/crops/*' DirString '*_5min.nc*']);
+a=dir([getenv('IONE_DATA_DIR') '/Crops2000/crops/*' DirString '*_5min.nc*']);
 
 
 switch flag
     case 'limited'
         
-        b=dir([iddstring '/Crops2000/crops/*' 'RF' '*_5min.nc*']);
-        c=dir([iddstring '/Crops2000/crops/*' 'ncome' '*_5min.nc*']);
+        b=dir([getenv('IONE_DATA_DIR') '/Crops2000/crops/*' 'RF' '*_5min.nc*']);
+        c=dir([getenv('IONE_DATA_DIR') '/Crops2000/crops/*' 'ncome' '*_5min.nc*']);
         
         for j=1:length(a);
             anames{j}=a(j).name;
