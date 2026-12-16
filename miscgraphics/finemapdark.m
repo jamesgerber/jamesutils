@@ -164,22 +164,22 @@ catch
 
         try
 
-            cmap=ReadTiffCmap([IoneDataDir '/misc/colormaps/' str '.tiff']);
+            cmap=readtiffcmap([IoneDataDir '/misc/colormaps/' str '.tiff']);
         catch 
         
             switch lower(str)
 %                case {'DesertToGreen2','deserttogreen2'}
 %            SystemGlobals
-%            cmap=ReadTiffCmap([IoneDataDir '/misc/colormaps/DesertToGreen2.tiff']);
+%            cmap=readtiffcmap([IoneDataDir '/misc/colormaps/DesertToGreen2.tiff']);
 %                case {'GreenToDesert2','greentodesert2'}
 %            SystemGlobals
-%            [dum,cmap]=ReadTiffCmap([IoneDataDir '/misc/colormaps/DesertToGreen2.tiff']);
+%            [dum,cmap]=readtiffcmap([IoneDataDir '/misc/colormaps/DesertToGreen2.tiff']);
                 case {'jfclover'}
                     SystemGlobals
-                    cmap=ReadTiffCmap([IoneDataDir '/misc/colormaps/jfclover.tiff']);
+                    cmap=readtiffcmap([IoneDataDir '/misc/colormaps/jfclover.tiff']);
               case {'jfgreen-brown'}
                     SystemGlobals
-                    [dum,cmap]=ReadTiffCmap([IoneDataDir '/misc/colormaps/jfbrown-green.tiff']);
+                    [dum,cmap]=readtiffcmap([IoneDataDir '/misc/colormaps/jfbrown-green.tiff']);
                   
         otherwise
             error([' don''t know this colormap '])

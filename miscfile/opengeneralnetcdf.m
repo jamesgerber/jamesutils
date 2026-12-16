@@ -55,7 +55,7 @@ try
         fid=fopen([pathstr '/ncmat/readme.txt'],'w')
         fprintf(fid,'this directory contains .mat files each of which \n');
         fprintf(fid,'contains the contents of a .nc file from the directory \n');
-        fprintf(fid,'above.  See OpenNetCDF.m \n');
+        fprintf(fid,'above.  See opennetcdf.m \n');
         fclose(fid);
     end
 catch
@@ -127,7 +127,7 @@ else
         disp(['saving ' MatFileName]);
         save(MatFileName,'Svector')
     catch
-        disp(['OpenNetCDF tried to save a shortcut file but it didn''t work']);
+        disp(['opennetcdf tried to save a shortcut file but it didn''t work']);
     end
     
 end

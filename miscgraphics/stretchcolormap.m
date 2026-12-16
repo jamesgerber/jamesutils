@@ -1,5 +1,5 @@
-function newmap=StretchColorMap(cmap,cmin,cmax,center);
-%  StretchColorMap - stretch out a colormap 
+function newmap=stretchcolormap(cmap,cmin,cmax,center);
+%  stretchcolormap - stretch out a colormap 
 %
 %     Use this if data goes from negative to positive but isn't
 %     centered
@@ -20,7 +20,7 @@ function newmap=StretchColorMap(cmap,cmin,cmax,center);
 %   NSS.caxis=[-5 15];
 %   NiceSurfGeneral(DelYield,NSS)
 %   cmap=finemap('orange_white_purple_deep','','');
-%   NewMap=StretchColorMap(cmap,-5,15);
+%   NewMap=stretchcolormap(cmap,-5,15);
 %   NSS.caxis=[-5 15];
 %   NSS.colormap=NewMap;
 %   NiceSurfGeneral(DelYield,NSS)

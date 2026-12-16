@@ -4,12 +4,12 @@ function [Longout,Latout,NineSecGridCellAreasha]=get9secondgridcellareas(varargi
 %  Syntax
 %      [Long,Lat,FiveMinGridCellAreas]=Get9secondGridCellAreas;
 %
-%      FiveMinGridCellAreas=GetFiveMinGridCellAreas;
+%      FiveMinGridCellAreas=getfivemingridcellareas;
 %
-%      FiveMinGridCellAreas=GetFiveMinGridCellAreas(long,lat);
+%      FiveMinGridCellAreas=getfivemingridcellareas(long,lat);
 %
 %
-%      FiveMinGridCellAreas=GetFiveMinGridCellAreas(ii);  will return the
+%      FiveMinGridCellAreas=getfivemingridcellareas(ii);  will return the
 %      areas evaluated only according to the index matrix ii.  ii may be
 %      logical or an array of indices.
 %

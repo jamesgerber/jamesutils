@@ -57,7 +57,7 @@ xlabel(xlabelstring)
 ylabel(ylabelstring)
 
 
-[jp,xbins,ybins,XBinEdges,YBinEdges]=GenerateJointDist(x,y,100,110);
+[jp,xbins,ybins,XBinEdges,YBinEdges]=generatejointdist(x,y,100,110);
 
 h222=subplot(222);
 

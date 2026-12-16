@@ -27,8 +27,8 @@ for j=1:length(a)
     tmp=a(j).name;
     thiscrop=tmp(6:end-3)
     
-    areafile=OpenNetCDF(['Hectare2005' thiscrop]);
-    yieldfile=OpenNetCDF(a(j).name);
+    areafile=opennetcdf(['Hectare2005' thiscrop]);
+    yieldfile=opennetcdf(a(j).name);
     DAS.origfiledate=a(j).date;
     DAS.areaversion=areafile.version;
     DAS.yieldversion=yieldfile.version;
@@ -37,30 +37,30 @@ end
 
 
 thiscrop='wheat'
-areafile=OpenNetCDF('Global_Wheat_2005_area_withperturb_Jan2011.nc');
-yieldfile=OpenNetCDF('Global_Wheat_2005_yield_withperturb_Jan2011_updated.nc');
+areafile=opennetcdf('Global_Wheat_2005_area_withperturb_Jan2011.nc');
+yieldfile=opennetcdf('Global_Wheat_2005_yield_withperturb_Jan2011_updated.nc');
 DAS.areaversion=areafile.version;
 DAS.yieldversion=yieldfile.version;
 MergePerturbedCropLayers(thiscrop,areafile.Data,yieldfile.Data,2005);
 
     
 thiscrop='soybean'
-areafile=OpenNetCDF('Global_Soybean_2005_area_withperturb_Jan2011.nc');
-yieldfile=OpenNetCDF('Global_Soybean_2005_yield_withperturb_Jan2011.nc');
+areafile=opennetcdf('Global_Soybean_2005_area_withperturb_Jan2011.nc');
+yieldfile=opennetcdf('Global_Soybean_2005_yield_withperturb_Jan2011.nc');
 DAS.areaversion=areafile.version;
 DAS.yieldversion=yieldfile.version;
 MergePerturbedCropLayers(thiscrop,areafile.Data,yieldfile.Data,2005);
 
 thiscrop='rice';
-areafile=OpenNetCDF('Global_Rice_2005_area_withperturb_Jan2011.nc');
-yieldfile=OpenNetCDF('Global_Rice_2005_yield_withperturb_Jan2011.nc');
+areafile=opennetcdf('Global_Rice_2005_area_withperturb_Jan2011.nc');
+yieldfile=opennetcdf('Global_Rice_2005_yield_withperturb_Jan2011.nc');
 DAS.areaversion=areafile.version;
 DAS.yieldversion=yieldfile.version;
 MergePerturbedCropLayers(thiscrop,areafile.Data,yieldfile.Data,2005);
 
 thiscrop='maize';
-areafile=OpenNetCDF('Maize_2005_area_withperturb.nc');
-yieldfile=OpenNetCDF('Global_Maize_2005_yield_withperturb_Jan2011.nc');
+areafile=opennetcdf('Maize_2005_area_withperturb.nc');
+yieldfile=opennetcdf('Global_Maize_2005_yield_withperturb_Jan2011.nc');
 DAS.areaversion=areafile.version;
 DAS.yieldversion=yieldfile.version;
 MergePerturbedCropLayers(thiscrop,areafile.Data,yieldfile.Data,2005);

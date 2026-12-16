@@ -1,10 +1,10 @@
 function ii=AgriMaskIndices(varargin)
 % AGRIMASKINDICES - return indices of standard (5minute) agri mask
 %
-%  See Also AgriMaskLogical DataMaskIndices landmasklogical
+%  See Also agrimasklogical DataMaskIndices landmasklogical
 
 
-ii=find(AgriMaskLogical);
+ii=find(agrimasklogical);
 
 if nargin==1
     if ~ischar(varargin{1})

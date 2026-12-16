@@ -58,7 +58,7 @@ switch Year
             disp([' Using special syntax in getcrop data.  Looking for'])
             disp([ Year DataString ]);
             
-            S=OpenNetCDF([ Year filesep DataString ])
+            S=opennetcdf([ Year filesep DataString ])
            
         end
 end

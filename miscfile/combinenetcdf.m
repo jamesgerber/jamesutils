@@ -6,8 +6,8 @@ function CombineNetCDF(AreaFile,YieldFile,OutputFile,DAS);
 %   CombineNetCDF(FirstFile,SecondFile,OutputFile); will create a
 %   .netcdf file out of the files names AreaFile and YieldFile
 %
-%   AreaFile must be accessible with OpenNetCDF via the syntax
-%   [Long,Lat,AFData]=OpenNetCDF(AreaFile);
+%   AreaFile must be accessible with opennetcdf via the syntax
+%   [Long,Lat,AFData]=opennetcdf(AreaFile);
 %
 %   AFData must be m x n x p
 %   YFData must be m x n x 1
@@ -15,8 +15,8 @@ function CombineNetCDF(AreaFile,YieldFile,OutputFile,DAS);
 %   For example, CombineNetCDF(AreaLayerFile,YieldLayerFile,OutputFile,DAS);
 %   will result in a two-layer netcdf consistent with Monfreda et
 %   al data.
-AF=OpenNetCDF(AreaFile);
-YF=OpenNetCDF(YieldFile);
+AF=opennetcdf(AreaFile);
+YF=opennetcdf(YieldFile);
 
 
 %% Check to see if dimesions are the same

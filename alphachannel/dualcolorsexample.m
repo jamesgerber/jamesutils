@@ -1,6 +1,6 @@
 
-C=OpenNetCDF('/Library/IonE/data//Crops2000/Cropland2000_5min.nc');
-P=OpenNetCDF('/Library/IonE/data//Crops2000/Pasture2000_5min.nc');
+C=opennetcdf('/Library/IonE/data//Crops2000/Cropland2000_5min.nc');
+P=opennetcdf('/Library/IonE/data//Crops2000/Pasture2000_5min.nc');
 
 personalpreferences('printingres' , '-r600' ) 
 
@@ -104,7 +104,7 @@ OSS=nsg(elev,NSS);
 % NSS.colorbarpercent='on';
 % NSS.caxis=[0 100]
 % 
-% %[LogicalInclude,filteredmap]=AreaFilter(totalarea,...
+% %[LogicalInclude,filteredmap]=areafilter(totalarea,...
 % %    cerealya,0.95);
 % 
 % NiceSurfGeneral(P.Data*100, NSS);

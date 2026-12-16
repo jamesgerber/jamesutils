@@ -3,11 +3,11 @@ function varargout=opennetcdf(FileName,force);
 %
 %  Syntax
 %
-%    [Long,Lat,Data]=OpenNetCDF - prompts user for a .nc to open
+%    [Long,Lat,Data]=opennetcdf - prompts user for a .nc to open
 %
-%    [DS]=OpenNetCDF   Will return just a data structure.
+%    [DS]=opennetcdf   Will return just a data structure.
 %
-%    [Long,Lat,Data]=OpenNetCDF(FileName);
+%    [Long,Lat,Data]=opennetcdf(FileName);
 %
 %    This code will attempt to make a directory call ncmat/ in the location
 %    of the .nc file, and will put a .mat file in there which can be used
@@ -16,7 +16,7 @@ function varargout=opennetcdf(FileName,force);
 %
 %
 %  a=dir('*.nc');
-%  for j=1:length(a); S=OpenNetCDF(a(j).name); end
+%  for j=1:length(a); S=opennetcdf(a(j).name); end
 %  !gzip *.nc
 %
 %   See also opengeneralnetcdf, writenetcdf,  convertnetcdfs2mat
@@ -105,7 +105,7 @@ try
         fid=fopen([pathstr '/ncmat/readme.txt'],'w')
         fprintf(fid,'this directory contains .mat files each of which \n');
         fprintf(fid,'contains the contents of a .nc file from the directory \n');
-        fprintf(fid,'above.  See OpenNetCDF.m \n');
+        fprintf(fid,'above.  See opennetcdf.m \n');
         fclose(fid);
     end
 catch
@@ -199,7 +199,7 @@ else
         disp(['saving ' MatFileName]);
         save(MatFileName,'DS')
     catch
-        disp(['OpenNetCDF tried to save a shortcut file but it didn''t work']);
+        disp(['opennetcdf tried to save a shortcut file but it didn''t work']);
     end
     
 end

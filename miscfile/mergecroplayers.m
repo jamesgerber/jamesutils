@@ -27,8 +27,8 @@ for j=1:length(a)
     tmp=a(j).name;
     thiscrop=tmp(6:end-3)
 
-areafile=OpenNetCDF(['Hectare2005' thiscrop]);
-yieldfile=OpenNetCDF(a(j).name);
+areafile=opennetcdf(['Hectare2005' thiscrop]);
+yieldfile=opennetcdf(a(j).name);
 DAS.origfiledate=a(j).date;
 DAS.areaversion=areafile.version;
 DAS.yieldversion=yieldfile.version;
