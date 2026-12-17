@@ -208,11 +208,14 @@ end
 clear PS
 PS.MAPS_DIR=[fullMAPS_DIRstart '/FigsStyledFor2026/'];
 PS.map_filename=filenameroot;
+if isfield(NSS,'caxis')
+    PS.data_min=NSS.caxis(1);
+    PS.data_max=NSS.caxis(2);
+else
+    PS.data_min=min(raster, [], 'all');
+    PS.data_max=max(raster, [], 'all');
+end
 
-PS.data_min=NSS.caxis(1);
-PS.data_max=NSS.caxis(2);
-%PS.data_min = min(raster, [], 'all'); % TODO cmap ranges
-%PS.data_max = max(raster, [], 'all'); % TODO 
 PS.cbar_title=titlestring;
 PS.cbar_units=unitsstring;
 PS.extend_cbar=extend_cbar;
@@ -241,7 +244,7 @@ else
 
     system("unset DYLD_LIBRARY_PATH DYLD_FALLBACK_LIBRARY_PATH")
     cmd = sprintf('"%s" "%s" %s', ...
-        getenv("PYTHON_PATH"), fullfile(getenv("JAMES_UTILS_PATH"), "get_cmap.py"), NSS.cmap);
+        getenv("PYTHON_PATH"), fullfile(getenv("JAMES_UTILS_PATH"), "pythonmatlab/get_cmap.py"), NSS.cmap);
     [status, out] = system(cmd);
     if status ~= 0
         error("get_cmap.py failed:\n%s", out);
