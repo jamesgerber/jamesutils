@@ -73,6 +73,7 @@ if isnumeric(mapdata)
 
 elseif ischar(mapdata)
     csvfilename=mapdata;
+    PS.input_csv_filename=mapdata;
     VectorFlag=1;
 else
     error('need mapdata to be raster or filename to a csv');

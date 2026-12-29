@@ -40,7 +40,7 @@ ROOT_DIR = os.getenv('PYTHON_CREATE_MAPS_DIR') #os.path.abspath('/Users/jsgerber
 # print(ROOT_DIR)
 sys.path.insert(0, ROOT_DIR)
 
-sys.path.append('/Users/jsgerber/source/pd-create-maps/utils/')
+sys.path.append(os.path.join(ROOT_DIR, 'utils'))
 
 print(sys.path)
 
@@ -192,22 +192,39 @@ vector_gdf = gadm_robinson.merge(vector_df, left_on='GID_0', right_on='ISO')
 ## takes around 15 sec to run
 print(data_max)
 
-mapping_utils.plot_global_divergent_vector_maponly(
-    fig_width=figsize_w, 
-    fig_height=figsize_h, 
-    gdf=vector_gdf, 
-    gdf_col=gdf_plotcolumn,
-    admin_boundaries=gadm_robinson, 
-    cmap=cmap, 
-    data_min=data_min,
-    data_max=data_max,
-    data_center=0, ## center of data so the middle colors will map here
-    map_output_dir=MAPS_DIR, 
-    map_filename=map_filename, 
-    boundaries_lw=0.3, 
-    boundaries_ec='#757575', 
-    save_svg=False ## switch to True if a SVG version is desired
-)
+if data_min >= 0:
+    mapping_utils.plot_global_continuous_vector_maponly(
+        fig_width=figsize_w, 
+        fig_height=figsize_h, 
+        gdf=vector_gdf, 
+        gdf_col=gdf_plotcolumn,
+        admin_boundaries=gadm_robinson, 
+        cmap=cmap, 
+        data_min=data_min,
+        data_max=data_max,
+        map_output_dir=MAPS_DIR, 
+        map_filename=map_filename, 
+        boundaries_lw=0.3, 
+        boundaries_ec='#757575', 
+        save_svg=False ## switch to True if a SVG version is desired
+    )
+else:
+    mapping_utils.plot_global_divergent_vector_maponly(
+        fig_width=figsize_w, 
+        fig_height=figsize_h, 
+        gdf=vector_gdf, 
+        gdf_col=gdf_plotcolumn,
+        admin_boundaries=gadm_robinson, 
+        cmap=cmap, 
+        data_min=data_min,
+        data_max=data_max,
+        data_center=0, ## center of data so the middle colors will map here
+        map_output_dir=MAPS_DIR, 
+        map_filename=map_filename, 
+        boundaries_lw=0.3, 
+        boundaries_ec='#757575', 
+        save_svg=False ## switch to True if a SVG version is desired
+    )
 
 
 
